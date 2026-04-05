@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | LinkedIn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7skd8hech3p_ybat">
+    <style>
+        /* General Styles & Variables */
+:root {
+    --bg-color: #f3f2ef;
+    --card-bg: #ffffff;
+    --primary-text: rgba(0, 0, 0, 0.9);
+    --secondary-text: rgba(0, 0, 0, 0.6);
+    --linkedin-blue: #0a66c2;
+    --border-color: #e0e0e0;
+    --unread-bg: #edf3f8;
+    --unread-dot: #378fe9;
+    --promo-bg: #fdf5e8;
+    --filter-active-bg: #004182;
+    --filter-active-text: #ffffff;
+    --green-badge: #388e3c;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background-color: var(--card-bg);
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 52px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.linkedin-logo i {
+    color: var(--linkedin-blue);
+    font-size: 34px;
+    margin-right: 8px;
+}
+
+.search-bar {
+    position: relative;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.search-bar input {
+    background-color: #eef3f8;
+    border: none;
+    border-radius: 4px;
+    padding: 0 12px 0 40px;
+    height: 34px;
+    width: 280px;
+    font-size: 14px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* color: var(--secondary-text); */
+    text-decoration: none;
+    padding: 0 12px;
+    font-size: 12px;
+    height: 100%;
+    min-width: 80px;
+    opacity: 0.7;
+    box-sizing: border-box;
+    border-bottom: 2px solid transparent;
+    color: var(--primary-text);
+}
+
+.nav-item img {
+    margin-bottom: 3px;
+}
+
+.nav-item:hover {
+    opacity: 1;
+}
+
+.nav-item.active {
+    opacity: 1;
+    color: var(--primary-text);
+    border-bottom: 2px solid black;
+}
+
+.nav-profile-pic {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-bottom: 3px;
+}
+
+.dropdown span i {
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+.nav-divider {
+    height: 52px;
+    width: 1px;
+    background-color: var(--border-color);
+    margin: 0 4px;
+}
+
+.nav-premium {
+    white-space: nowrap;
+    /* max-width: 100px; */
+    font-size: 12px;
+    /* color: #915907; */
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0 12px;
+}
+.nav-premium:hover {
+    text-decoration: none;
+}
+
+/* For Business Dropdown Styles */
+.nav-item-wrapper {
+    position: relative;
+    display: flex;
+    height: 100%;
+}
+
+.business-dropdown {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: calc(100% + 10px);
+    right: -50px;
+    width: 580px;
+    max-height: calc(100vh - 70px);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+    z-index: 101;
+    overflow-y: auto;
+}
+
+.business-dropdown.show {
+    display: block; /* Shown with JS */
+}
+
+/* Arrow on top of dropdown */
+.business-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 90px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid var(--card-bg);
+    filter: drop-shadow(0 -1px 0px rgba(0,0,0,0.08));
+}
+
+.business-dropdown-content {
+    display: flex;
+}
+
+.dropdown-column {
+    padding: 8px 16px;
+}
+
+.apps-column {
+    flex: 1;
+    border-right: 1px solid var(--border-color);
+}
+.explore-column {
+    flex: 2;
+}
+
+.dropdown-column h3 {
+    font-size: 16px;
+    padding: 8px 0;
+    margin: 0;
+}
+.apps-column h4 {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin: 16px 0 8px;
+}
+
+.app-item, .explore-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--primary-text);
+    padding: 8px;
+    border-radius: 4px;
+}
+.app-item:hover, .explore-item:hover {
+    background-color: var(--bg-color);
+}
+
+.app-item {
+    font-size: 14px;
+    gap: 12px;
+}
+.app-item i {
+    font-size: 20px;
+    color: var(--linkedin-blue);
+    width: 24px;
+    text-align: center;
+}
+
+.explore-item {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.explore-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--primary-text);
+}
+.explore-item p {
+    font-size: 12px;
+    margin: 2px 0 0;
+    color: var(--secondary-text);
+}
+
+/* Custom Scrollbar for Dropdown */
+.business-dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+.business-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+.business-dropdown::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+.business-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+
+/* Main Layout */
+.main-container {
+    max-width: 1128px;
+    margin: 24px auto;
+    display: grid;
+    grid-template-columns: 225px 555px 300px;
+    gap: 24px;
+}
+
+/* Left Sidebar */
+
+.profile-bg {
+    height: 56px;
+    background-color: #cde0e5;
+    background-image: url('images/cover-profile.svg'); /* From crop */
+    background-size: cover;
+}
+
+.profile-info {
+    padding: 14px;
+    position: relative;
+    padding-top: 48px;
+}
+
+.profile-pic-wrapper {
+    position: absolute;
+    top: -36px;
+    padding: 2px;
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+    width: 72px;
+    height: 72px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-pic {
+    width: 72px;
+    border-radius: 50%;
+    height: 72px;
+}
+
+.profile-info .name {
+    margin: 0;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.profile-info p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--primary-text);
+}
+
+.profile-info .school {
+    font-size: 12px;
+    margin-top: 8px;
+    font-weight: 600;
+}
+
+.manage-notifications {
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.manage-notifications p {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.manage-notifications a {
+    color: var(--linkedin-blue);
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 14px;
+}
+.manage-notifications a:hover {
+    text-decoration: underline;
+}
+
+/* Center Content */
+
+.notifications-feed {
+    /* padding: 8px; */
+    margin-bottom: 5px;
+    overflow: visible;
+}
+
+.notification-filters {
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: var(--card-bg);
+    color: var(--secondary-text);
+    border: 1px solid var(--secondary-text);
+}
+
+.filter-btn.active {
+    background-color: #01754f;
+    color: var(--filter-active-text);
+    border: none;
+}
+
+.notification-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notification-item {
+    display: flex;
+    /* align-items: center; */
+
+    gap: 12px;
+    padding: 16px 24px;
+    position: relative;
+    overflow: visible;
+}
+
+.notification-item.unread {
+    background-color: var(--unread-bg);
+}
+
+.notification-item .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.notification-item .brain-icon {
+    border-radius: 0;
+}
+
+.notification-details {
+    flex-grow: 1;
+}
+.notification-details p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.reactions {
+    color: var(--secondary-text);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.notification-meta {
+    text-align: right;
+    flex-shrink: 0;
+}
+.notification-meta .time {
+    font-size: 12px;
+    color: var(--secondary-text);
+}
+
+.more-options {
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    display: block;
+}
+
+.more-options:hover {
+    background-color: #00000014;
+}
+
+.more-options-container {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 9999;
+    min-width: 200px;
+    display: none;
+    margin-top: 2px;
+}
+
+.more-options-container.show {
+    display: block;
+}
+
+.more-options-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.more-options-list li {
+    border-bottom: none;
+}
+
+.more-options-list a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--primary-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.more-options-list a:hover {
+    background-color: var(--bg-color);
+}
+
+/* Position the dropdown relative to the notification item */
+.notification-item {
+    position: relative;
+    overflow: visible;
+}
+
+/* Right Sidebar */
+.right-sidebar .promo-image {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.right-sidebar .promo-image img{
+    height: 252px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.page-footer {
+    padding: 16px;
+    text-align: center;
+}
+.page-footer a {
+    color: var(--secondary-text);
+    font-size: 12px;
+    text-decoration: none;
+    margin: 0 8px 8px;
+    display: inline-block;
+}
+.page-footer a:hover {
+    color: var(--linkedin-blue);
+    text-decoration: underline;
+}
+.page-footer .copyright {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-top: 16px;
+}
+.linkedin-text-logo {
+    font-weight: 600;
+    color: var(--primary-text);
+}
+.linkedin-text-logo i {
+    color: var(--card-bg);
+    background-color: #000;
+    font-size: 11px;
+    padding: 1px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  right: -20px;
+  top: 100%;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.219);
+  border-radius: 8px 0 8px 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  margin: 15px;
+  width: 280px;
+  z-index: 100;
+}
+.profile-container {
+  position: relative;
+}
+.profile-contain {
+  padding-bottom: 5px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.profile-info p {
+  font-size: 16px;
+  font-weight: 600;
+}
+.profile-info span {
+  font-size: 14px;
+}
+.profile-contain img {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+.profile-buttons {
+  display: flex;
+  gap: 5px;
+}
+.profile-buttons button {
+  border: none;
+  padding: 3px 10px;
+  font-weight: 600;
+  width: 50%;
+  border-radius: 20px;
+  cursor: pointer;
+}
+button.view {
+  color: #0a66c2;
+  border: 1px solid #0a66c2;
+  transition: all ease-in-out;
+}
+button.view:hover {
+  color: #033b74;
+  outline: 1px solid #033b74;
+}
+button.verify {
+  color: #fff;
+  background: #0a66c2;
+}
+button.verify:hover {
+  background: #033b74;
+}
+.account {
+  padding: 12px 12px 6px;
+  border-bottom: 1px solid #ccc;
+}
+.account h4 {
+  margin-bottom: 5px;
+}
+.account p {
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #ccc;
+}
+.account p a {
+  color: #666666;
+}
+.account p a:hover {
+  color: #0a66c2;
+}
+.account img {
+  margin-right: 5px;
+}
+.profile-link {
+  color: #666666;
+  font-size: 15px;
+}
+.profile-link:hover {
+  text-decoration: underline;
+}
+.manage {
+  padding: 6px 12px;
+  border-bottom: 1px solid #ccc;
+}
+.logout {
+  padding: 6px 12px;
+}
+.profile-dropdown.show {
+  display: block !important;
+}
+    </style>
+</head>
+<body>
+
+<!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="#" class="linkedin-logo">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="#" class="nav-item">
+                    <!-- <i class="fa-solid fa-house"></i> -->
+                    <img src="images/home.svg" alt="">        
+                    <span>Home</span>
+                </a>
+                <a href="network.php" class="nav-item">
+                    <img src="images/people.svg" alt="">
+                    <!-- <i class="fa-solid fa-user-group"></i> -->
+                    <span>My Network</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/job.svg" alt="">
+                    <!-- <i class="fa-solid fa-briefcase"></i> -->
+                    <span>Jobs</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/message.svg" alt="">
+                    <!-- <i class="fa-solid fa-comment-dots"></i> -->
+                    <span>Messaging</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <img src="images/bellicon.svg" alt="">
+                    <!-- <i class="fa-solid fa-bell"></i> -->
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item dropdown profile-container" id="profile-link">
+                    <img src="images/profile.jpg" alt="user" class="nav-profile-pic profile-icon">
+                    <span>Me <i class="fa-solid fa-caret-down"></i></span>
+                </a>
+                <div class="profile-dropdown">
+                    <div class="Profile-item">
+                        <div class="profile-head">
+                            <div class="profile-contain">
+                                <img src="images/profile.jpg" alt="Profile Picture" class="pic" />
+                                <div class="profile-info">
+                                    <p class="name">Ajagbe Oladipupo</p>
+                                    <span class="profile-bio">--</span>
+                                </div>
+                            </div>
+                            <div class="profile-buttons">
+                                <button class="view">View Profile</button>
+                                <button class="verify">Verify</button>
+                            </div>
+                        </div>
+                        <div class="account">
+                            <h4>Account</h4>
+                            <p>
+                                <img src="images/premium.png" width="24" alt="" /><a href="">Try 1 month of Premium for NGN0</a>
+                            </p>
+                            <ul>
+                                <li>
+                                    <a class="profile-link" href="">Setting & Privacy</a>
+                                </li>
+                                <li><a class="profile-link" href="">Help</a></li>
+                                <li><a class="profile-link" href="">Language</a></li>
+                            </ul>
+                        </div>
+                        <div class="manage">
+                            <h4>Manage</h4>
+                            <ul>
+                                <li>
+                                    <a class="profile-link" href="">Post & Activities</a>
+                                </li>
+                                <li>
+                                    <a class="profile-link" href="">Job Posting Account</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="logout">
+                            <a class="profile-link" href="logout.php">Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-divider"></div>
+                <!-- For Business Dropdown Wrapper -->
+                <div class="nav-item-wrapper">
+                    <a href="#" class="nav-item dropdown" id="business-link">
+                        <img src="images/squares.svg" alt="">
+                        <!-- <i class="fa-solid fa-grip"></i> -->
+                        <span>For Business <i class="fa-solid fa-caret-down"></i></span>
+                    </a>
+                    <!-- The Dropdown Menu -->
+                    <div class="business-dropdown" id="business-dropdown">
+                        <div class="business-dropdown-content">
+                            <div class="dropdown-column apps-column">
+                                <h3>My Apps</h3>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-compass"></i> Find Leads
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-users"></i> Groups
+                                </a>
+                                <h4>Talent</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-chart-simple"></i> Talent Insights
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-file-lines"></i> Post a job
+                                </a>
+                                <h4>Sales</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-check-to-slot"></i> Services Marketplace
+                                </a>
+                                <h4>Marketing</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-bullseye"></i> Advertise
+                                </a>
+                            </div>
+                            <div class="dropdown-column explore-column">
+                                <h3>Explore more for business</h3>
+                                <a href="#" class="explore-item">
+                                    <h4>Hire on LinkedIn</h4>
+                                    <p>Find, attract and recruit talent</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Sell with LinkedIn</h4>
+                                    <p>Unlock sales opportunities</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Post a job with AI</h4>
+                                    <p>Let AI help shortlist applicants</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Advertise on LinkedIn</h4>
+                                    <p>Acquire customers and grow your business</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Get started with Premium</h4>
+                                    <p>Expand and leverage your network</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Learn with LinkedIn</h4>
+                                    <p>Courses to develop your employees</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Admin Center</h4>
+                                    <p>Manage billing and account details</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="nav-item nav-premium">
+                    <img src="images/premium.png" width="20px" alt="">
+                    Try Premium for NGN0
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="card profile-card">
+                <div class="profile-bg"></div>
+                <div class="profile-info">
+                    <div class="profile-pic-wrapper">
+                        <img src="images/profile.jpg" alt="Ajagbe Oladipupo" class="profile-pic">
+                    </div>
+                    <p class="name">Ajagbe Oladipupo</p>
+                    <p>Lagos, Lagos State</p>
+                    <p class="school"><i class="fa-solid fa-building-columns"></i> GlobalTech World Institute</p>
+                </div>
+            </div>
+            <div class="card manage-notifications">
+                <p>Manage your notifications</p>
+                <a href="#">View settings</a>
+            </div>
+        </aside>
+
+        <!-- Center Content -->
+        <section class="main-content">
+
+            <div class="card notifications-feed">
+                <div class="notification-filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Jobs</button>
+                    <button class="filter-btn">My posts</button>
+                    <button class="filter-btn">Mentions</button>
+                </div>
+            </div>
+            <div class="card notifications-feed">
+                <ul class="notification-list">
+                    <li class="notification-item">
+                        <img src="images/profile.jpg" alt="Muhammad Amoo" class="avatar">
+                        <div class="notification-details">
+                            <p><b>Muhammad Amoo</b> posted: New day, new updates for ProofPrep AI! I focused on design revamp today: *> Updated the Pricing Page *> Got 11 new sign-ups *> Removed floating CameraView *>...</p>
+                        </div>
+                        <div class="notification-meta">
+                            <span class="notified-time">5h</span>
+                            <button class="more-options"><i class="fa-solid fa-ellipsis"></i></button>
+                            <div class="more-options-container">
+                                <div class="more-options-list">
+                                    <ul>
+                                        <li><a href="">Change notification preference</a></li>
+                                        <li><a href="">Delete Notification</a></li>
+                                        <li><a href="">Show less like this</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="notification-item unread">
+                        <img src="images/profile.jpg" alt="Generative AI" class="avatar">
+                        <div class="notification-details">
+                            <p>New from <b>Generative AI</b> in The Atlas: 🍃 Meta Buys In, ADNOC Builds Out, McKinsey Calls the Bluff</p>
+                        </div>
+                        <div class="notification-meta">
+                            <span class="notified-time">8h</span>
+                            <button class="more-options"><i class="fa-solid fa-ellipsis"></i></button>
+                            <div class="more-options-container">
+                                <div class="more-options-list">
+                                    <ul>
+                                        <li><a href="">Change notification preference</a></li>
+                                        <li><a href="">Delete Notification</a></li>
+                                        <li><a href="">Show less like this</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="notification-item unread">
+                        <img src="images/profile.jpg" alt="Suggested for you" class="avatar">
+                        <div class="notification-details">
+                           <p><b>Suggested for you:</b> If you're a software engineer in your 20s, listen closely: It shouldn't be Backend vs Frontend. It's always Product >>>> Code. It shouldn't be Coding vs Communication. It's always...</p>
+                           <div class="reactions">1,547 reactions • 62 comments</div>
+                        </div>
+                        <div class="notification-meta">
+                            <span class="notified-time">10h</span>
+                            <button class="more-options"><i class="fa-solid fa-ellipsis"></i></button>
+                            <div class="more-options-container">
+                                <div class="more-options-list">
+                                    <ul>
+                                        <li><a href="">Change notification preference</a></li>
+                                        <li><a href="">Delete Notification</a></li>
+                                        <li><a href="">Show less like this</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                     <li class="notification-item">
+                        <img src="images/profile.jpg" alt="Generative AI" class="avatar">
+                        <div class="notification-details">
+                            <p><b>Generative AI</b> was live for <b>Why Web Data Infrastructure Is Now Core to AI's Future: 🔥 Live data, Real advantage, AI strategies</b></p>
+                        </div>
+                        <div class="notification-meta">
+                            <span class="notified-time">10h</span>
+                            <button class="more-options"><i class="fa-solid fa-ellipsis"></i></button>
+                            <div class="more-options-container">
+                                <div class="more-options-list">
+                                    <ul>
+                                        <li><a href="">Change notification preference</a></li>
+                                        <li><a href="">Delete Notification</a></li>
+                                        <li><a href="">Show less like this</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="promo-image">
+                <img src="images/linkexads.png" alt="">
+            </div>
+            <footer class="page-footer">
+                <a href="#">About</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy & Terms <i class="fa-solid fa-caret-down"></i></a>
+                <a href="#">Ad Choices</a>
+                <a href="#">Advertising</a>
+                <a href="#">Business Services <i class="fa-solid fa-caret-down"></i></a>
+                <a href="#">Get the LinkedIn app</a>
+                <a href="#">More</a>
+                <p class="copyright">
+                    <span class="linkedin-text-logo"><img src="images/linkedin.svg" width="46" alt=""></i></span>
+                    LinkedIn Corporation © 2025
+                </p>
+            </footer>
+        </aside>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+
+    // Logic to handle filter button active state
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        });
+    });
+
+    // --- NEW: Logic for the "For Business" dropdown ---
+    const businessLink = document.getElementById('business-link');
+    const businessDropdown = document.getElementById('business-dropdown');
+
+    if (businessLink && businessDropdown) {
+        businessLink.addEventListener('click', (event) => {
+            event.preventDefault();
+            businessDropdown.classList.toggle('show');
+        });
+
+        // Close the dropdown if clicking outside of it
+        window.addEventListener('click', (event) => {
+            if (!businessLink.contains(event.target) && !businessDropdown.contains(event.target)) {
+                businessDropdown.classList.remove('show');
+            }
+        });
+    }
+
+    // --- Logic for more-options dropdown ---
+    const moreOptionsButtons = document.querySelectorAll('.more-options');
+
+    moreOptionsButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            
+            // Close all other dropdowns first
+            document.querySelectorAll('.more-options-container').forEach(container => {
+                container.classList.remove('show');
+            });
+            
+            // Toggle the current dropdown
+            const dropdown = button.nextElementSibling;
+            if (dropdown && dropdown.classList.contains('more-options-container')) {
+                dropdown.classList.toggle('show');
+            }
+        });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.more-options')) {
+            document.querySelectorAll('.more-options-container').forEach(container => {
+                container.classList.remove('show');
+            });
+        }
+    });
+
+    // Profile dropdown functionality
+    function toggleDropdown() {
+        const dropdown = document.querySelector(".profile-dropdown");
+        dropdown.classList.toggle("show");
+    }
+
+    document.getElementById('profile-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        toggleDropdown();
+    });
+
+    window.onclick = function(event) {
+        if (!event.target.matches('.profile-icon') && !event.target.matches('.profile-link') && !event.target.matches('.dropbtn')) {
+            const dropdowns = document.getElementsByClassName("profile-dropdown");
+            for (let i = 0; i < dropdowns.length; i++) {
+                const openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains("show")) {
+                    openDropdown.classList.remove("show");
+                }
+            }
+        }
+    };
+});
+    </script>
+
+</body>
+</html>

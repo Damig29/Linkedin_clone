@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>(4) Messaging | LinkedIn</title>
+    <link rel="icon" href="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7skd8pxpa0V6i92">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --color-linkedin-blue: #0A66C2;
+            --color-black: #000000;
+            --color-text: rgba(0, 0, 0, 0.9);
+            --color-text-secondary: rgba(0, 0, 0, 0.6);
+            --color-border: #e0e0e0;
+            --color-background-white: #FFFFFF;
+            --color-background-hover: #f3f2f0;
+            --color-background-active: #eef3f8;
+            --color-green-active: #057642;
+            --font-family-sans-serif: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+        }
+
+        /* General Body and Reset Styles */
+        body {
+            margin: 0;
+            font-family: var(--font-family-sans-serif);
+            background-color: #f3f2f0;
+            color: var(--color-text);
+            /* overflow-y: hidden; */
+            /* Prevents double scrollbar */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 52px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .linkedin-logo i {
+            color: var(--color-linkedin-blue);
+            font-size: 34px;
+            margin-right: 8px;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 14px;
+        }
+
+        .search-bar input {
+            background-color: #eef3f8;
+            border: none;
+            border-radius: 4px;
+            padding: 0 12px 0 40px;
+            height: 34px;
+            width: 280px;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* color: rgba(0, 0, 0, 0.6); */
+            text-decoration: none;
+            padding: 0 12px;
+            font-size: 12px;
+            height: 100%;
+            min-width: 80px;
+            opacity: 0.7;
+            box-sizing: border-box;
+            border-bottom: 2px solid transparent;
+            color: var(--primary-text);
+        }
+
+        .nav-item img {
+            margin-bottom: 3px;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+            color: var(--primary-text);
+            border-bottom: 2px solid black;
+        }
+
+        .nav-profile-pic {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-bottom: 3px;
+        }
+
+        .dropdown span i {
+            font-size: 12px;
+            margin-left: 2px;
+        }
+
+        .nav-divider {
+            height: 52px;
+            width: 1px;
+            background-color: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .nav-premium {
+            white-space: nowrap;
+            /* max-width: 100px; */
+            font-size: 12px;
+            /* color: #915907; */
+            text-align: center;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0 12px;
+        }
+
+        .nav-premium:hover {
+            text-decoration: none;
+        }
+
+        /* For Business Dropdown Styles */
+        .nav-item-wrapper {
+            position: relative;
+            display: flex;
+            height: 100%;
+        }
+
+        .business-dropdown {
+            display: none;
+            /* Hidden by default */
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -50px;
+            width: 580px;
+            max-height: calc(100vh - 70px);
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+            z-index: 101;
+            overflow-y: auto;
+        }
+
+        .business-dropdown.show {
+            display: block;
+            /* Shown with JS */
+        }
+
+        /* Arrow on top of dropdown */
+        .business-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 90px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid #ffffff;
+            filter: drop-shadow(0 -1px 0px rgba(0, 0, 0, 0.08));
+        }
+
+        .business-dropdown-content {
+            display: flex;
+        }
+
+        .dropdown-column {
+            padding: 8px 16px;
+        }
+
+        .apps-column {
+            flex: 1;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .explore-column {
+            flex: 2;
+        }
+
+        .dropdown-column h3 {
+            font-size: 16px;
+            padding: 8px 0;
+            margin: 0;
+        }
+
+        .apps-column h4 {
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.6);
+            margin: 16px 0 8px;
+        }
+
+        .app-item,
+        .explore-item {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-text);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .app-item:hover,
+        .explore-item:hover {
+            background-color: var(--bg-color);
+        }
+
+        .app-item {
+            font-size: 14px;
+            gap: 12px;
+        }
+
+        .app-item i {
+            font-size: 20px;
+            color: var(--linkedin-blue);
+            width: 24px;
+            text-align: center;
+        }
+
+        .explore-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .explore-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--primary-text);
+        }
+
+        .explore-item p {
+            font-size: 12px;
+            margin: 2px 0 0;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Custom Scrollbar for Dropdown */
+        .business-dropdown::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .business-dropdown::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .business-dropdown::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .business-dropdown::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+
+        /* --- Main Two-Column Layout --- */
+        .messaging-container {
+            max-width: 1128px;
+            margin: 24px auto;
+            display: flex;
+            gap: 24px;
+            /* height: calc(100vh - 53px - 48px); */
+            /* Full height minus header and margins */
+        }
+
+        /* --- Left/Main Column: Messaging Area (Wrapper) --- */
+        .main-content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            /* Prevents flex items from overflowing */
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background-color: var(--color-background-white);
+        }
+
+        .message-area {
+            flex-grow: 1;
+            display: flex;
+            min-width: 0;
+            /* Prevents flex items from overflowing */
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            background-color: var(--color-background-white);
+        }
+
+        /* --- Conversation List (inside main area) --- */
+        .conversation-list {
+            min-width: 320px;
+            width: 35%;
+            /* Relative width */
+            max-width: 380px;
+            /* Max width to not get too large */
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            border-right: 1px solid var(--color-border);
+        }
+
+        .list-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .list-header-left {
+            display: flex;
+        }
+
+        .list-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .list-header-icons {
+            color: var(--color-text-secondary);
+        }
+
+        .list-header-icons i {
+            margin-left: 16px;
+        }
+
+        .filter-area {
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            gap: 8px;
+            background: var(--color-background-white);
+        }
+
+        .filter-button {
+            background: #f3f2f0;
+            border: 1px solid rgb(58, 58, 58);
+            border-radius: 16px;
+            padding: 6px 14px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .filter-button.active {
+            background: var(--color-green-active);
+            color: #fff;
+        }
+
+        .filter-button:hover:not(.active) {
+            outline: 1px solid rgb(58, 58, 58);
+        }
+
+        .search-bar-header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-left: 16px;
+        }
+
+        .search-bar-header .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-secondary);
+            pointer-events: none;
+        }
+
+        .search-bar-header input {
+            padding: 6px 12px 6px 36px;
+            border-radius: 4px;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-background-active);
+            font-size: 14px;
+            width: 180px;
+        }
+
+        .search-bar-header input:focus {
+            outline: 2px solid var(--color-linkedin-blue);
+        }
+
+        .conversations-scroll-area {
+            overflow-y: auto;
+            /* overflow-x: hidden; */
+            flex-grow: 1;
+        }
+
+        .conversation-item {
+            display: flex;
+            padding: 12px 16px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .conversation-item:hover {
+            background-color: var(--color-background-hover);
+        }
+
+        .conversation-item.active {
+            background-color: var(--color-background-active);
+            border-left: 3px solid var(--color-green-active);
+        }
+
+        .avatar {
+            position: relative;
+        }
+
+        .avatar img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 12px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-green-active);
+            border: 2px solid var(--color-background-white);
+            border-radius: 50%;
+        }
+
+        .conversation-details {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .convo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .convo-name {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .convo-time {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            flex-shrink: 0;
+        }
+
+        .convo-preview {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 4px;
+        }
+
+        /* --- Chat Window (inside main area) --- */
+        .chat-window {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: auto;
+            background-color: var(--color-background-white);
+        }
+
+        .chat-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .chat-header p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .chat-body {
+            flex-grow: 1;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .contact-info-banner {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .contact-info-banner img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .contact-info-banner h4 {
+            margin: 8px 0 4px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .contact-info-banner p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .date-divider {
+            text-align: center;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 16px;
+        }
+
+        .message .avatar img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .message-content {
+            max-width: 75%;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .message-bubble {
+            background-color: #f2f2f2;
+            padding: 8px 12px;
+            border-radius: 0 8px 8px 8px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message-read-receipt {
+            position: absolute;
+            bottom: -18px;
+            right: 0;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .chat-footer {
+            padding: 16px;
+            border-top: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+
+        .message-input-area {
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 8px;
+            background: #f2f2f2;
+        }
+
+        .message-input-area textarea {
+            width: 100%;
+            border: none;
+            resize: none;
+            background: #f2f2f2;
+            font-family: inherit;
+            font-size: 14px;
+            min-height: 60px;
+        }
+
+        .message-input-area textarea:focus {
+            outline: none;
+        }
+
+        .message-input-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .toolbar-left i {
+            color: var(--color-text-secondary);
+            font-size: 20px;
+            margin-right: 16px;
+            cursor: pointer;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .send-button {
+            background-color: #004182;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 6px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toolbar-right i {
+            color: var(--color-text-secondary);
+            font-size: 20px;
+            margin-left: 16px;
+            cursor: pointer;
+        }
+
+        /* --- Right Column: Sidebar --- */
+        .right-sidebar {
+            min-width: 300px;
+            width: 300px;
+            /* Fixed width */
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .premium-card {
+            background-color: var(--color-background-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .ad-card {
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+
+        .ad-card img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .premium-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+        }
+
+        .premium-card ul {
+            padding-left: 20px;
+        }
+
+        .premium-card li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--color-text-secondary);
+        }
+
+        .premium-card li::marker {
+            color: var(--color-green-active);
+        }
+
+        .premium-button {
+            width: 100%;
+            padding: 8px;
+            background-color: #fef8e8;
+            border: 1px solid #EBEB27;
+            color: #915907;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            display: block;
+            box-sizing: border-box;
+            margin-top: 12px;
+        }
+
+        .premium-button:hover {
+            background-color: #f7eecf;
+        }
+
+        .sidebar-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .sidebar-footer-links a {
+            margin: 0 8px;
+        }
+
+        .sidebar-footer-links a:hover {
+            color: var(--color-linkedin-blue);
+            text-decoration: underline;
+        }
+
+        .sidebar-footer .copyright {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .sidebar-footer .copyright span {
+            font-weight: 600;
+            font-size: 14px;
+            margin-right: 4px;
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: -20px;
+            top: 100%;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.219);
+            border-radius: 8px 0 8px 8px;
+            background: #fff;
+            border: 1px solid #ccc;
+            margin: 15px;
+            width: 280px;
+            z-index: 100;
+        }
+        .profile-container {
+            position: relative;
+        }
+        .profile-contain {
+            padding-bottom: 5px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .profile-info p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .profile-info span {
+            font-size: 14px;
+        }
+        .profile-contain img {
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+        }
+        .profile-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        .profile-buttons button {
+            border: none;
+            padding: 3px 10px;
+            font-weight: 600;
+            width: 50%;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        button.view {
+            color: #0a66c2;
+            border: 1px solid #0a66c2;
+            transition: all ease-in-out;
+        }
+        button.view:hover {
+            color: #033b74;
+            outline: 1px solid #033b74;
+        }
+        button.verify {
+            color: #fff;
+            background: #0a66c2;
+        }
+        button.verify:hover {
+            background: #033b74;
+        }
+        .account {
+            padding: 12px 12px 6px;
+            border-bottom: 1px solid #ccc;
+        }
+        .account h4 {
+            margin-bottom: 5px;
+        }
+        .account p {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #ccc;
+        }
+        .account p a {
+            color: #666666;
+        }
+        .account p a:hover {
+            color: #0a66c2;
+        }
+        .account img {
+            margin-right: 5px;
+        }
+        .profile-link {
+            color: #666666;
+            font-size: 15px;
+        }
+        .profile-link:hover {
+            text-decoration: underline;
+        }
+        .manage {
+            padding: 6px 12px;
+            border-bottom: 1px solid #ccc;
+        }
+        .logout {
+            padding: 6px 12px;
+        }
+        .profile-dropdown.show {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="#" class="linkedin-logo">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="#" class="nav-item">
+                    <!-- <i class="fa-solid fa-house"></i> -->
+                    <img src="images/home.svg" alt="">
+                    <span>Home</span>
+                </a>
+                <a href="network.php" class="nav-item">
+                    <img src="images/people.svg" alt="">
+                    <!-- <i class="fa-solid fa-user-group"></i> -->
+                    <span>My Network</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/job.svg" alt="">
+                    <!-- <i class="fa-solid fa-briefcase"></i> -->
+                    <span>Jobs</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <img src="images/message-active.svg" alt="">
+                    <!-- <i class="fa-solid fa-comment-dots"></i> -->
+                    <span>Messaging</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/bellicon.svg" alt="">
+                    <!-- <i class="fa-solid fa-bell"></i> -->
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item dropdown profile-container" id="profile-link">
+                    <img src="images/profile.jpg" alt="user" class="nav-profile-pic profile-icon">
+                    <span>Me <i class="fa-solid fa-caret-down"></i></span>
+                </a>
+                <div class="profile-dropdown">
+                    <div class="Profile-item">
+                        <div class="profile-head">
+                            <div class="profile-contain">
+                                <img src="images/profile.jpg" alt="Profile Picture" class="pic" />
+                                <div class="profile-info">
+                                    <p class="name">Ajagbe Oladipupo</p>
+                                    <span class="profile-bio">--</span>
+                                </div>
+                            </div>
+                            <div class="profile-buttons">
+                                <button class="view">View Profile</button>
+                                <button class="verify">Verify</button>
+                            </div>
+                        </div>
+                        <div class="account">
+                            <h4>Account</h4>
+                            <p>
+                                <img src="images/premium.png" width="24" alt="" /><a href="">Try 1 month of Premium for NGN0</a>
+                            </p>
+                            <ul>
+                                <li>
+                                    <a class="profile-link" href="">Setting & Privacy</a>
+                                </li>
+                                <li><a class="profile-link" href="">Help</a></li>
+                                <li><a class="profile-link" href="">Language</a></li>
+                            </ul>
+                        </div>
+                        <div class="manage">
+                            <h4>Manage</h4>
+                            <ul>
+                                <li>
+                                    <a class="profile-link" href="">Post & Activities</a>
+                                </li>
+                                <li>
+                                    <a class="profile-link" href="">Job Posting Account</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="logout">
+                            <a class="profile-link" href="logout.php">Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="nav-divider"></div>
+                <!-- For Business Dropdown Wrapper -->
+                <div class="nav-item-wrapper">
+                    <a href="#" class="nav-item dropdown" id="business-link">
+                        <img src="images/squares.svg" alt="">
+                        <!-- <i class="fa-solid fa-grip"></i> -->
+                        <span>For Business <i class="fa-solid fa-caret-down"></i></span>
+                    </a>
+                    <!-- The Dropdown Menu -->
+                    <div class="business-dropdown" id="business-dropdown">
+                        <div class="business-dropdown-content">
+                            <div class="dropdown-column apps-column">
+                                <h3>My Apps</h3>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-compass"></i> Find Leads
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-users"></i> Groups
+                                </a>
+                                <h4>Talent</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-chart-simple"></i> Talent Insights
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-file-lines"></i> Post a job
+                                </a>
+                                <h4>Sales</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-check-to-slot"></i> Services Marketplace
+                                </a>
+                                <h4>Marketing</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-bullseye"></i> Advertise
+                                </a>
+                            </div>
+                            <div class="dropdown-column explore-column">
+                                <h3>Explore more for business</h3>
+                                <a href="#" class="explore-item">
+                                    <h4>Hire on LinkedIn</h4>
+                                    <p>Find, attract and recruit talent</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Sell with LinkedIn</h4>
+                                    <p>Unlock sales opportunities</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Post a job with AI</h4>
+                                    <p>Let AI help shortlist applicants</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Advertise on LinkedIn</h4>
+                                    <p>Acquire customers and grow your business</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Get started with Premium</h4>
+                                    <p>Expand and leverage your network</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Learn with LinkedIn</h4>
+                                    <p>Courses to develop your employees</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Admin Center</h4>
+                                    <p>Manage billing and account details</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="nav-item nav-premium">
+                    <img src="images/premium.png" width="20px" alt="">
+                    Try Premium for NGN0
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area (2 Columns) -->
+    <main class="messaging-container">
+
+        <!-- Column 1: Main Messaging Area (contains list and chat) -->
+        <div class="main-content-area">
+            <div class="message-header-area">
+                <div class="list-header">
+                    <div class="list-header-left">
+                        <h2>Messaging</h2>
+                        <div class="search-bar-header">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" placeholder="Search messages">
+                        </div>
+                    </div>
+                    <div class="list-header-icons">
+                        <i class="fas fa-ellipsis-h"></i>
+                        <i class="fas fa-edit"></i>
+                    </div>
+                </div>
+                <div class="filter-area">
+                    <button class="filter-button active">Focused</button>
+                    <button class="filter-button">Jobs</button>
+                    <button class="filter-button">Unread</button>
+                    <button class="filter-button">My Connections</button>
+                    <button class="filter-button">InMail</button>
+                    <button class="filter-button">Starred</button>
+                </div>
+            </div>
+            <div class="message-area">
+                <aside class="conversation-list">
+                    <div class="conversations-scroll-area">
+                        <ul>
+                            <li class="conversation-item active">
+                                <div class="avatar">
+                                    <img src="images/profile.jpg" alt="Odili Solomon">
+                                    <div class="online-indicator"></div>
+                                </div>
+                                <div class="conversation-details">
+                                    <div class="convo-header"><span class="convo-name">Odili Solomon</span><span
+                                            class="convo-time">8:25 AM</span></div>
+                                    <p class="convo-preview">Okay, how is it?</p>
+                                </div>
+                            </li>
+                            <li class="conversation-item">
+                                <div class="avatar"><img src="images/profile.jpg" alt="Temitayo Sogbola"></div>
+                                <div class="conversation-details">
+                                    <div class="convo-header"><span class="convo-name">Temitayo Sogbola</span><span
+                                            class="convo-time">Jun 19</span></div>
+                                    <p class="convo-preview">Sponsored · Access Board Opportunities with BoardSeats</p>
+                                </div>
+                            </li>
+                            <li class="conversation-item">
+                                <div class="avatar"><img src="images/profile.jpg" alt="LinkedIn Offer"></div>
+                                <div class="conversation-details">
+                                    <div class="convo-header"><span class="convo-name">LinkedIn</span><span
+                                            class="convo-time">Jun 11</span></div>
+                                    <p class="convo-preview">LinkedIn Offer: Hi there, Oladipupo! We've recently...</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <section class="chat-window">
+                    <div class="chat-header">
+                        <h3>Odili Solomon</h3>
+                        <p>Available on mobile</p>
+                    </div>
+                    <div class="chat-body">
+                        <div class="contact-info-banner">
+                            <img src="images/profile.jpg" alt="Odili Solomon">
+                            <h4>Odili Solomon · 1st</h4>
+                            <p>Full Stack Web Developer at Global Tech Institution</p>
+                        </div>
+                        <div class="date-divider">TODAY</div>
+                        <div class="message sender">
+                            <div class="avatar"><img src="images/profile.jpg" alt="Oladipupo Isaac"></div>
+                            <div class="message-content">
+                                <div class="message-header"><span class="message-sender">Oladipupo Isaac</span><span
+                                        class="message-time">8:25 AM</span></div>
+                                <div class="message-bubble">
+                                    Hey bro, I am just checking how the message section works
+                                    <div class="message-read-receipt"><i class="fas fa-check"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="message reciever">
+                            <div class="avatar"><img src="images/profile.jpg" alt="Odili Solomon"></div>
+                            <div class="message-content">
+                                <div class="message-header"><span class="message-sender">Odili Solomon</span><span
+                                        class="message-time">5:45 AM</span></div>
+                                <div class="message-bubble">
+                                    Okay, how is it?
+                                    <div class="message-read-receipt"><i class="fas fa-check"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-footer">
+                        <div class="message-input-area">
+                            <textarea placeholder="Write a message..."></textarea>
+                        </div>
+                    </div>
+                    <div class="chat-footer">
+                            <div class="message-input-toolbar">
+                                <div class="toolbar-left"><i class="fas fa-image"></i><i class="fas fa-paperclip"></i><i
+                                        class="fas fa-smile"></i></div>
+                                <div class="toolbar-right"><button class="send-button">Send</button>
+                                    <i class="fas fa-ellipsis-h"></i>
+                                    </div>
+                            </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Column 2: Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="ad-card">
+                <img src="images/linkexads.png" alt="See who's hiring on LinkedIn">
+            </div>
+            <div class="premium-card">
+                <h4>Invest in Your Network</h4>
+                <ul>
+                    <li>Message anyone with InMail</li>
+                    <li>Get up to 11x more profile views</li>
+                    <li>Stay ahead with exclusive insights</li>
+                    <li>Plus! Get Super Duolingo and more for free. Terms apply.</li>
+                </ul>
+                <a href="#" class="premium-button">Try Premium for NGN0</a>
+            </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-footer-links"><a href="#">About</a><a href="#">Accessibility</a><a href="#">Help
+                        Center</a></div>
+                <div class="sidebar-footer-links"><a href="#">Privacy & Terms</a><a href="#">Ad Choices</a></div>
+                <div class="sidebar-footer-links"><a href="#">Advertising</a><a href="#">Business Services</a></div>
+                <div class="sidebar-footer-links"><a href="#">Get the LinkedIn app</a><a href="#">More</a></div>
+                <p class="copyright"><i class="fab fa-linkedin"></i> <span>LinkedIn</span> Corporation © 2025</p>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // Example static data for conversations
+        const conversations = [
+            {
+                name: 'Odili Solomon',
+                status: 'Available on mobile',
+                avatar: 'images/profile.jpg',
+                bannerTitle: 'Odili Solomon · 1st',
+                bannerDesc: 'Full Stack Web Developer at Global Tech Institution',
+                messages: [
+                    {
+                        sender: 'Oladipupo Isaac',
+                        avatar: 'images/profile.jpg',
+                        time: '8:25 AM',
+                        text: 'Hey bro, I am just checking how the message section works',
+                        sent: true
+                    },
+                    {
+                        sender: 'Odili Solomon',
+                        avatar: 'images/profile.jpg',
+                        time: '5:45 AM',
+                        text: 'Okay, how is it?',
+                        sent: false
+                    }
+                ]
+            },
+            {
+                name: 'Temitayo Sogbola',
+                status: 'Active now',
+                avatar: 'images/profile.jpg',
+                bannerTitle: 'Temitayo Sogbola · 1st',
+                bannerDesc: 'Product Manager at Tech Company',
+                messages: [
+                    {
+                        sender: 'Temitayo Sogbola',
+                        avatar: 'images/profile.jpg',
+                        time: 'Jun 19',
+                        text: 'Sponsored · Access Board Opportunities with BoardSeats',
+                        sent: false
+                    }
+                ]
+            },
+            {
+                name: 'LinkedIn',
+                status: 'Official',
+                avatar: 'images/profile.jpg',
+                bannerTitle: 'LinkedIn',
+                bannerDesc: 'LinkedIn Offer: Hi there, Oladipupo! We\'ve recently...',
+                messages: [
+                    {
+                        sender: 'LinkedIn',
+                        avatar: 'images/profile.jpg',
+                        time: 'Jun 11',
+                        text: 'LinkedIn Offer: Hi there, Oladipupo! We\'ve recently...',
+                        sent: false
+                    }
+                ]
+            }
+        ];
+
+        // Selectors
+        const conversationItems = document.querySelectorAll('.conversation-item');
+        const chatHeader = document.querySelector('.chat-header');
+        const chatBody = document.querySelector('.chat-body');
+
+        conversationItems.forEach((item, idx) => {
+            item.addEventListener('click', function () {
+                // Remove active from all
+                conversationItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                renderConversation(idx);
+            });
+        });
+
+        function renderConversation(idx) {
+            const convo = conversations[idx];
+            // Update chat header
+            chatHeader.innerHTML = `<h3>${convo.name}</h3><p>${convo.status}</p>`;
+            // Update chat body
+            let html = `<div class="contact-info-banner">
+                <img src="${convo.avatar}" alt="${convo.name}">
+                <h4>${convo.bannerTitle}</h4>
+                <p>${convo.bannerDesc}</p>
+            </div>
+            <div class="date-divider">TODAY</div>`;
+            convo.messages.forEach(msg => {
+                html += `<div class="message ${msg.sent ? 'sender' : 'reciever'}">
+                    <div class="avatar"><img src="${msg.avatar}" alt="${msg.sender}"></div>
+                    <div class="message-content">
+                        <div class="message-header"><span class="message-sender">${msg.sender}</span><span class="message-time">${msg.time}</span></div>
+                        <div class="message-bubble">
+                            ${msg.text}
+                            <div class="message-read-receipt"><i class="fas fa-check"></i></div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            chatBody.innerHTML = html;
+        }
+
+        // Profile dropdown functionality
+        function toggleDropdown() {
+            const dropdown = document.querySelector(".profile-dropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.getElementById('profile-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleDropdown();
+        });
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-icon') && !event.target.matches('.profile-link') && !event.target.matches('.dropbtn')) {
+                const dropdowns = document.getElementsByClassName("profile-dropdown");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains("show")) {
+                        openDropdown.classList.remove("show");
+                    }
+                }
+            }
+        };
+    </script>
+</body>
+
+</html>

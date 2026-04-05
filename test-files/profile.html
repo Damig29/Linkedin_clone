@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Post Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Add your custom styles here */
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f3f2ef;
+    color: #000000e6;
+    line-height: 1.4;
+}
+
+.container {
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+.post-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+/* Post Header */
+.post-header {
+    padding: 16px 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.profile-info {
+    display: flex;
+    flex: 1;
+}
+
+.profile-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    margin-right: 12px;
+    object-fit: cover;
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-name-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000000e6;
+    cursor: pointer;
+}
+
+.profile-name:hover {
+    text-decoration: underline;
+    color: #0a66c2;
+}
+
+.follow-btn {
+    background: transparent;
+    border: 1px solid #0a66c2;
+    color: #0a66c2;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.follow-btn:hover {
+    background: #0a66c2;
+    color: white;
+}
+
+.follow-btn.following {
+    background: #0a66c2;
+    color: white;
+    border-color: #0a66c2;
+}
+
+.follow-btn.following:hover {
+    background: #004182;
+    border-color: #004182;
+}
+
+.profile-title {
+    font-size: 12px;
+    color: #00000099;
+    margin-bottom: 4px;
+}
+
+.post-time {
+    font-size: 12px;
+    color: #00000099;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.options-btn {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    color: #00000099;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.options-btn:hover {
+    background-color: #0000000a;
+}
+
+/* Post Content */
+.post-content {
+    padding: 8px 16px 0;
+}
+
+.post-text {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.post-text p {
+    margin-bottom: 8px;
+}
+
+.expandable-content {
+    display: none;
+}
+
+.expandable-content.expanded {
+    display: block;
+}
+
+.see-more-btn {
+    background: none;
+    border: none;
+    color: #00000099;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+.see-more-btn:hover {
+    text-decoration: underline;
+}
+
+.content-image {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+/* Engagement Stats */
+.engagement-stats {
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #0000001a;
+}
+
+.reactions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reaction-icons {
+    display: flex;
+    gap: -2px;
+}
+
+.reaction-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    border: 1px solid white;
+    margin-left: -2px;
+}
+
+.reaction-icon.like {
+    background: #0a66c2;
+}
+
+.reaction-icon.love {
+    background: #e06847;
+}
+
+.reaction-icon.celebrate {
+    background: #f5c75b;
+}
+
+.reaction-count {
+    font-size: 12px;
+    color: #00000099;
+    cursor: pointer;
+}
+
+.reaction-count:hover {
+    text-decoration: underline;
+    color: #0a66c2;
+}
+
+.engagement-counts {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #00000099;
+}
+
+.comment-count, .share-count {
+    cursor: pointer;
+}
+
+.comment-count:hover, .share-count:hover {
+    text-decoration: underline;
+    color: #0a66c2;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    padding: 4px 8px;
+}
+
+.action-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #00000099;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+    background-color: #0000000a;
+}
+
+.action-btn.active {
+    color: #0a66c2;
+}
+
+.action-btn i {
+    font-size: 16px;
+}
+
+/* Comments Section */
+.comments-section {
+    border-top: 1px solid #0000001a;
+    padding: 12px 16px;
+    display: none;
+}
+
+.comments-section.active {
+    display: block;
+}
+
+.add-comment {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-input-container {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.comment-input {
+    flex: 1;
+    border: 1px solid #0000001a;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.comment-input:focus {
+    border-color: #0a66c2;
+}
+
+.post-comment-btn {
+    background: #0a66c2;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.post-comment-btn.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.post-comment-btn:hover.active {
+    background: #004182;
+}
+
+/* Comments List */
+.comment {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.comment:last-child {
+    margin-bottom: 0;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+}
+
+.commenter-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #000000e6;
+    cursor: pointer;
+}
+
+.commenter-name:hover {
+    text-decoration: underline;
+    color: #0a66c2;
+}
+
+.comment-title {
+    font-size: 11px;
+    color: #00000099;
+}
+
+.comment-time {
+    font-size: 11px;
+    color: #00000099;
+}
+
+.comment-text {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.comment-action-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #00000099;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+.comment-action-btn:hover {
+    color: #0a66c2;
+}
+
+.comment-likes {
+    font-size: 11px;
+    color: #00000099;
+}
+.hashtags {
+    color: #0a66c2;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px auto;
+        padding: 0 8px;
+    }
+    
+    .post-header {
+        padding: 12px 12px 0;
+    }
+    
+    .post-content {
+        padding: 8px 12px 0;
+    }
+    
+    .engagement-stats {
+        padding: 8px 12px;
+    }
+    
+    .action-buttons {
+        padding: 4px 4px;
+    }
+    
+    .action-btn {
+        padding: 10px 4px;
+        font-size: 13px;
+    }
+    
+    .comments-section {
+        padding: 12px;
+    }
+    
+    .profile-name-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+}
+    </style> 
+</head>
+<body>
+    <div class="container">
+        <div class="post-card">
+            <!-- Post Header -->
+            <div class="post-header">
+                <div class="profile-info">
+                    <img src="/placeholder.svg?height=48&width=48" alt="Profile" class="profile-avatar">
+                    <div class="profile-details">
+                        <div class="profile-name-container">
+                            <h3 class="profile-name">Sarah Johnson</h3>
+                            <button class="follow-btn" id="followBtn">
+                                <i class="fas fa-plus"></i> Follow
+                            </button>
+                        </div>
+                        <p class="profile-title">Senior Software Engineer at TechCorp | Full-Stack Developer</p>
+                        <p class="post-time">2h • <i class="fas fa-globe-americas"></i></p>
+                    </div>
+                </div>
+                <div class="post-options">
+                    <button class="options-btn">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post Content -->
+            <div class="post-content">
+                <div class="post-text" id="postText">
+                    <p>🚀 Excited to share that our team just launched a revolutionary new feature that will transform how developers collaborate!</p>
+                    <p class="expandable-content">After months of hard work, late nights, and countless cups of coffee ☕, we've successfully implemented real-time collaborative coding that allows multiple developers to work on the same codebase simultaneously without conflicts.</p>
+                    <p class="expandable-content">The technology behind this uses advanced operational transformation algorithms combined with WebSocket connections to ensure seamless synchronization. What makes this even more special is that it works across different IDEs and supports over 50 programming languages.</p>
+                    <p class="expandable-content">This wouldn't have been possible without the amazing team at TechCorp and the support from our incredible community of beta testers. Thank you all! 🙏</p>
+                    <p class="expandable-content hashtags">#SoftwareDevelopment #Innovation #TeamWork #TechCorp #Collaboration</p>
+                </div>
+                <button class="see-more-btn" id="seeMoreBtn">... see more</button>
+                
+                <div class="post-image">
+                    <img src="/placeholder.svg?height=300&width=500" alt="Team collaboration" class="content-image">
+                </div>
+            </div>
+
+            <!-- Engagement Stats -->
+            <div class="engagement-stats">
+                <div class="reactions">
+                    <div class="reaction-icons">
+                        <span class="reaction-icon like">👍</span>
+                        <span class="reaction-icon love">❤️</span>
+                        <span class="reaction-icon celebrate">🎉</span>
+                    </div>
+                    <span class="reaction-count" id="reactionCount">127</span>
+                </div>
+                <div class="engagement-counts">
+                    <span class="comment-count" id="commentCountDisplay">23 comments</span>
+                    <span class="share-count">8 reposts</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn like-btn" id="likeBtn">
+                    <i class="far fa-thumbs-up"></i>
+                    <span>Like</span>
+                </button>
+                <button class="action-btn comment-btn" id="commentBtn">
+                    <i class="far fa-comment"></i>
+                    <span>Comment</span>
+                </button>
+                <button class="action-btn share-btn" id="shareBtn">
+                    <i class="fas fa-share"></i>
+                    <span>Repost</span>
+                </button>
+                <button class="action-btn send-btn">
+                    <i class="far fa-paper-plane"></i>
+                    <span>Send</span>
+                </button>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section" id="commentsSection">
+                <div class="add-comment">
+                    <img src="/placeholder.svg?height=32&width=32" alt="Your profile" class="comment-avatar">
+                    <div class="comment-input-container">
+                        <input type="text" placeholder="Add a comment..." class="comment-input" id="commentInput">
+                        <button class="post-comment-btn" id="postCommentBtn">Post</button>
+                    </div>
+                </div>
+
+                <div class="comments-list" id="commentsList">
+                    <div class="comment">
+                        <img src="/placeholder.svg?height=32&width=32" alt="Commenter" class="comment-avatar">
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <span class="commenter-name">Mike Chen</span>
+                                <span class="comment-title">Product Manager at StartupXYZ</span>
+                                <span class="comment-time">1h</span>
+                            </div>
+                            <p class="comment-text">This is incredible! Can't wait to try it out with our development team. The real-time collaboration feature sounds like a game-changer! 🔥</p>
+                            <div class="comment-actions">
+                                <button class="comment-action-btn">Like</button>
+                                <button class="comment-action-btn">Reply</button>
+                                <span class="comment-likes">5 likes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <img src="/placeholder.svg?height=32&width=32" alt="Commenter" class="comment-avatar">
+                        <div class="comment-content">
+                            <div class="comment-header">
+                                <span class="commenter-name">Emily Rodriguez</span>
+                                <span class="comment-title">Senior Developer at DevCorp</span>
+                                <span class="comment-time">45m</span>
+                            </div>
+                            <p class="comment-text">Congratulations Sarah! Your team's innovation continues to amaze me. Looking forward to the technical deep-dive blog post! 👏</p>
+                            <div class="comment-actions">
+                                <button class="comment-action-btn">Like</button>
+                                <button class="comment-action-btn">Reply</button>
+                                <span class="comment-likes">12 likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class LinkedInPost {
+  constructor() {
+    this.isLiked = false
+    this.isFollowing = false
+    this.isExpanded = false
+    this.commentsVisible = false
+    this.commentCount = 23
+    this.likeCount = 127
+
+    // Poll data
+    this.pollData = {
+      figma: 0,
+      sketch: 0,
+      adobe: 0,
+      other: 0,
+    }
+    this.totalVotes = 0
+    this.hasVoted = false
+
+    this.initializeEventListeners()
+    this.initializePoll()
+    this.initializeJobPost()
+    this.initializeArticlePost()
+  }
+
+  initializeEventListeners() {
+    // Follow button
+    const followBtn = document.getElementById("followBtn")
+    if (followBtn) {
+      followBtn.addEventListener("click", () => this.toggleFollow())
+    }
+
+    // Like button
+    const likeBtn = document.getElementById("likeBtn")
+    if (likeBtn) {
+      likeBtn.addEventListener("click", () => this.toggleLike())
+    }
+
+    // See more button
+    const seeMoreBtn = document.getElementById("seeMoreBtn")
+    if (seeMoreBtn) {
+      seeMoreBtn.addEventListener("click", () => this.toggleExpanded())
+    }
+
+    // Comment button
+    const commentBtn = document.getElementById("commentBtn")
+    if (commentBtn) {
+      commentBtn.addEventListener("click", () => this.toggleComments())
+    }
+
+    // Share button
+    const shareBtn = document.getElementById("shareBtn")
+    if (shareBtn) {
+      shareBtn.addEventListener("click", () => this.handleShare())
+    }
+
+    // Comment input
+    const commentInput = document.getElementById("commentInput")
+    const postCommentBtn = document.getElementById("postCommentBtn")
+
+    if (commentInput && postCommentBtn) {
+      commentInput.addEventListener("input", () => this.handleCommentInput())
+      commentInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && commentInput.value.trim()) {
+          this.postComment()
+        }
+      })
+
+      postCommentBtn.addEventListener("click", () => this.postComment())
+    }
+
+    // Comment action buttons
+    this.initializeCommentActions()
+
+    // Reaction count click
+    const reactionCount = document.getElementById("reactionCount")
+    if (reactionCount) {
+      reactionCount.addEventListener("click", () => this.showReactionDetails())
+    }
+
+    // Comment count click
+    const commentCountDisplay = document.getElementById("commentCountDisplay")
+    if (commentCountDisplay) {
+      commentCountDisplay.addEventListener("click", () => this.toggleComments())
+    }
+
+    // Initialize all action buttons for all posts
+    this.initializeAllActionButtons()
+  }
+
+  initializeAllActionButtons() {
+    const allLikeBtns = document.querySelectorAll(".like-btn")
+    const allCommentBtns = document.querySelectorAll(".comment-btn")
+    const allShareBtns = document.querySelectorAll(".share-btn")
+    const allFollowBtns = document.querySelectorAll(".follow-btn")
+
+    allLikeBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => this.handleGenericLike(e))
+    })
+
+    allCommentBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => this.handleGenericComment(e))
+    })
+
+    allShareBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => this.handleGenericShare(e))
+    })
+
+    allFollowBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => this.handleGenericFollow(e))
+    })
+  }
+
+  initializePoll() {
+    const pollOptions = document.querySelectorAll(".poll-option")
+    pollOptions.forEach((option) => {
+      option.addEventListener("click", () => this.handlePollVote(option))
+    })
+
+    // Initialize with some sample data
+    this.pollData = {
+      figma: 45,
+      sketch: 12,
+      adobe: 8,
+      other: 5,
+    }
+    this.totalVotes = 70
+    this.updatePollDisplay()
+  }
+
+  initializeJobPost() {
+    const applyBtn = document.querySelector(".apply-btn")
+    const saveJobBtn = document.querySelector(".save-job-btn")
+
+    if (applyBtn) {
+      applyBtn.addEventListener("click", () => this.handleJobApply())
+    }
+
+    if (saveJobBtn) {
+      saveJobBtn.addEventListener("click", () => this.handleJobSave(saveJobBtn))
+    }
+  }
+
+  initializeArticlePost() {
+    const readArticleBtn = document.querySelector(".read-article-btn")
+    const articlePreview = document.querySelector(".article-preview")
+
+    if (readArticleBtn) {
+      readArticleBtn.addEventListener("click", () => this.handleReadArticle())
+    }
+
+    if (articlePreview) {
+      articlePreview.addEventListener("click", () => this.handleReadArticle())
+      articlePreview.style.cursor = "pointer"
+    }
+  }
+
+  handlePollVote(selectedOption) {
+    if (this.hasVoted) return
+
+    const optionKey = selectedOption.dataset.option
+    this.pollData[optionKey]++
+    this.totalVotes++
+    this.hasVoted = true
+
+    // Mark as selected
+    selectedOption.classList.add("selected")
+
+    // Disable all options
+    const allOptions = document.querySelectorAll(".poll-option")
+    allOptions.forEach((option) => {
+      option.classList.add("voted")
+      option.style.cursor = "default"
+    })
+
+    this.updatePollDisplay()
+    this.showNotification("Vote recorded! Thanks for participating.")
+  }
+
+  updatePollDisplay() {
+    Object.keys(this.pollData).forEach((key) => {
+      const option = document.querySelector(`[data-option="${key}"]`)
+      if (option) {
+        const percentage = this.totalVotes > 0 ? Math.round((this.pollData[key] / this.totalVotes) * 100) : 0
+        const percentageSpan = option.querySelector(".poll-percentage")
+        const progressBar = option.querySelector(".poll-progress")
+
+        if (percentageSpan) percentageSpan.textContent = `${percentage}%`
+        if (progressBar) progressBar.style.width = `${percentage}%`
+      }
+    })
+
+    const pollVotes = document.querySelector(".poll-votes")
+    if (pollVotes) {
+      pollVotes.textContent = `${this.totalVotes} votes`
+    }
+  }
+
+  handleJobApply() {
+    this.showNotification("Application submitted successfully! 🎉")
+    const applyBtn = document.querySelector(".apply-btn")
+    if (applyBtn) {
+      applyBtn.innerHTML = '<i class="fas fa-check"></i> Applied'
+      applyBtn.style.background = "#057642"
+      applyBtn.disabled = true
+    }
+  }
+
+  handleJobSave(saveBtn) {
+    const isSaved = saveBtn.classList.contains("saved")
+
+    if (isSaved) {
+      saveBtn.classList.remove("saved")
+      saveBtn.innerHTML = '<i class="far fa-bookmark"></i> Save'
+      this.showNotification("Job removed from saved jobs")
+    } else {
+      saveBtn.classList.add("saved")
+      saveBtn.innerHTML = '<i class="fas fa-bookmark"></i> Saved'
+      this.showNotification("Job saved successfully!")
+    }
+  }
+
+  handleReadArticle() {
+    this.showNotification("Opening article in new tab...")
+    // Simulate opening article
+    setTimeout(() => {
+      window.open("#", "_blank")
+    }, 500)
+  }
+
+  handleGenericLike(e) {
+    const btn = e.currentTarget
+    const postCard = btn.closest(".post-card")
+    const reactionCount = postCard.querySelector(".reaction-count")
+    const icon = btn.querySelector("i")
+
+    const isLiked = btn.classList.contains("active")
+
+    if (isLiked) {
+      btn.classList.remove("active")
+      icon.className = "far fa-thumbs-up"
+      if (reactionCount) {
+        const count = Number.parseInt(reactionCount.textContent)
+        reactionCount.textContent = count - 1
+      }
+    } else {
+      btn.classList.add("active")
+      icon.className = "fas fa-thumbs-up"
+      if (reactionCount) {
+        const count = Number.parseInt(reactionCount.textContent)
+        reactionCount.textContent = count + 1
+      }
+      this.animateButton(btn)
+    }
+  }
+
+  handleGenericComment(e) {
+    const btn = e.currentTarget
+    btn.classList.toggle("active")
+    this.showNotification("Comment feature coming soon!")
+  }
+
+  handleGenericShare(e) {
+    const btn = e.currentTarget
+    this.animateButton(btn)
+    this.showNotification("Post shared to your network!")
+  }
+
+  handleGenericFollow(e) {
+    const btn = e.currentTarget
+    const isFollowing = btn.classList.contains("following")
+
+    if (isFollowing) {
+      btn.innerHTML = '<i class="fas fa-plus"></i> Follow'
+      btn.classList.remove("following")
+      this.showNotification("Unfollowed successfully")
+    } else {
+      btn.innerHTML = '<i class="fas fa-check"></i> Following'
+      btn.classList.add("following")
+      this.showNotification("Now following!")
+    }
+  }
+
+  // Keep all existing methods from the original script
+  toggleFollow() {
+    const followBtn = document.getElementById("followBtn")
+    this.isFollowing = !this.isFollowing
+
+    if (this.isFollowing) {
+      followBtn.innerHTML = '<i class="fas fa-check"></i> Following'
+      followBtn.classList.add("following")
+      this.showNotification("You are now following Sarah Johnson")
+    } else {
+      followBtn.innerHTML = '<i class="fas fa-plus"></i> Follow'
+      followBtn.classList.remove("following")
+      this.showNotification("You unfollowed Sarah Johnson")
+    }
+  }
+
+  toggleLike() {
+    const likeBtn = document.getElementById("likeBtn")
+    const reactionCount = document.getElementById("reactionCount")
+    const likeIcon = likeBtn.querySelector("i")
+
+    this.isLiked = !this.isLiked
+
+    if (this.isLiked) {
+      likeBtn.classList.add("active")
+      likeIcon.className = "fas fa-thumbs-up"
+      this.likeCount++
+      this.animateButton(likeBtn)
+    } else {
+      likeBtn.classList.remove("active")
+      likeIcon.className = "far fa-thumbs-up"
+      this.likeCount--
+    }
+
+    reactionCount.textContent = this.likeCount
+  }
+
+  toggleExpanded() {
+    const expandableContent = document.querySelectorAll(".expandable-content")
+    const seeMoreBtn = document.getElementById("seeMoreBtn")
+
+    this.isExpanded = !this.isExpanded
+
+    if (this.isExpanded) {
+      expandableContent.forEach((content) => content.classList.add("expanded"))
+      seeMoreBtn.textContent = "see less"
+    } else {
+      expandableContent.forEach((content) => content.classList.remove("expanded"))
+      seeMoreBtn.textContent = "... see more"
+    }
+  }
+
+  toggleComments() {
+    const commentsSection = document.getElementById("commentsSection")
+    const commentBtn = document.getElementById("commentBtn")
+
+    this.commentsVisible = !this.commentsVisible
+
+    if (this.commentsVisible) {
+      commentsSection.classList.add("active")
+      commentBtn.classList.add("active")
+      setTimeout(() => {
+        document.getElementById("commentInput").focus()
+      }, 100)
+    } else {
+      commentsSection.classList.remove("active")
+      commentBtn.classList.remove("active")
+    }
+  }
+
+  handleShare() {
+    const shareBtn = document.getElementById("shareBtn")
+    this.animateButton(shareBtn)
+    this.showNotification("Post shared to your network!")
+  }
+
+  handleCommentInput() {
+    const commentInput = document.getElementById("commentInput")
+    const postCommentBtn = document.getElementById("postCommentBtn")
+
+    if (commentInput && postCommentBtn) {
+      if (commentInput.value.trim()) {
+        postCommentBtn.classList.add("active")
+      } else {
+        postCommentBtn.classList.remove("active")
+      }
+    }
+  }
+
+  postComment() {
+    const commentInput = document.getElementById("commentInput")
+    const commentsList = document.getElementById("commentsList")
+    const commentCountDisplay = document.getElementById("commentCountDisplay")
+
+    const commentText = commentInput.value.trim()
+    if (!commentText) return
+
+    const newComment = this.createCommentElement(commentText)
+    commentsList.insertBefore(newComment, commentsList.firstChild)
+
+    this.commentCount++
+    commentCountDisplay.textContent = `${this.commentCount} comments`
+
+    commentInput.value = ""
+    this.handleCommentInput()
+
+    this.showNotification("Comment posted successfully!")
+
+    newComment.style.opacity = "0"
+    newComment.style.transform = "translateY(-10px)"
+    setTimeout(() => {
+      newComment.style.transition = "all 0.3s ease"
+      newComment.style.opacity = "1"
+      newComment.style.transform = "translateY(0)"
+    }, 10)
+  }
+
+  createCommentElement(text) {
+    const comment = document.createElement("div")
+    comment.className = "comment"
+    comment.innerHTML = `
+            <img src="/placeholder.svg?height=32&width=32" alt="Your profile" class="comment-avatar">
+            <div class="comment-content">
+                <div class="comment-header">
+                    <span class="commenter-name">You</span>
+                    <span class="comment-title">Software Developer</span>
+                    <span class="comment-time">now</span>
+                </div>
+                <p class="comment-text">${text}</p>
+                <div class="comment-actions">
+                    <button class="comment-action-btn comment-like-btn">Like</button>
+                    <button class="comment-action-btn">Reply</button>
+                    <span class="comment-likes">0 likes</span>
+                </div>
+            </div>
+        `
+
+    const likeBtn = comment.querySelector(".comment-like-btn")
+    likeBtn.addEventListener("click", (e) => this.handleCommentLike(e))
+
+    return comment
+  }
+
+  initializeCommentActions() {
+    const commentLikeBtns = document.querySelectorAll(".comment-action-btn")
+    commentLikeBtns.forEach((btn) => {
+      if (btn.textContent === "Like") {
+        btn.addEventListener("click", (e) => this.handleCommentLike(e))
+      }
+    })
+  }
+
+  handleCommentLike(e) {
+    const btn = e.target
+    const comment = btn.closest(".comment")
+    const likesSpan = comment.querySelector(".comment-likes")
+
+    if (btn.classList.contains("liked")) {
+      btn.classList.remove("liked")
+      btn.style.color = "#00000099"
+      const currentLikes = Number.parseInt(likesSpan.textContent)
+      likesSpan.textContent = `${currentLikes - 1} likes`
+    } else {
+      btn.classList.add("liked")
+      btn.style.color = "#0a66c2"
+      const currentLikes = Number.parseInt(likesSpan.textContent)
+      likesSpan.textContent = `${currentLikes + 1} likes`
+      this.animateButton(btn)
+    }
+  }
+
+  showReactionDetails() {
+    this.showNotification("127 people reacted to this post")
+  }
+
+  animateButton(button) {
+    button.style.transform = "scale(0.95)"
+    setTimeout(() => {
+      button.style.transform = "scale(1)"
+    }, 150)
+  }
+
+  showNotification(message) {
+    const notification = document.createElement("div")
+    notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2d2d2d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            max-width: 300px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        `
+    notification.textContent = message
+
+    document.body.appendChild(notification)
+
+    setTimeout(() => {
+      notification.style.opacity = "1"
+      notification.style.transform = "translateY(0)"
+    }, 10)
+
+    setTimeout(() => {
+      notification.style.opacity = "0"
+      notification.style.transform = "translateY(-20px)"
+      setTimeout(() => {
+        document.body.removeChild(notification)
+      }, 300)
+    }, 3000)
+  }
+}
+
+// Initialize the LinkedIn post when the page loads
+document.addEventListener("DOMContentLoaded", () => {
+  new LinkedInPost()
+})
+
+// Add ripple effects and hover interactions
+document.addEventListener("DOMContentLoaded", () => {
+  const profileNames = document.querySelectorAll(".profile-name, .commenter-name")
+
+  profileNames.forEach((name) => {
+    name.addEventListener("mouseenter", () => {
+      name.style.color = "#0a66c2"
+    })
+    name.addEventListener("mouseleave", () => {
+      name.style.color = "#000000e6"
+    })
+  })
+
+  const actionBtns = document.querySelectorAll(".action-btn")
+  actionBtns.forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+      const ripple = document.createElement("span")
+      const rect = this.getBoundingClientRect()
+      const size = Math.max(rect.width, rect.height)
+      const x = e.clientX - rect.left - size / 2
+      const y = e.clientY - rect.top - size / 2
+
+      ripple.style.cssText = `
+                position: absolute;
+                width: ${size}px;
+                height: ${size}px;
+                left: ${x}px;
+                top: ${y}px;
+                background: rgba(10, 102, 194, 0.3);
+                border-radius: 50%;
+                transform: scale(0);
+                animation: ripple 0.6s linear;
+                pointer-events: none;
+            `
+
+      this.style.position = "relative"
+      this.style.overflow = "hidden"
+      this.appendChild(ripple)
+
+      setTimeout(() => {
+        ripple.remove()
+      }, 600)
+    })
+  })
+
+  const style = document.createElement("style")
+  style.textContent = `
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    `
+  document.head.appendChild(style)
+})
+
+    </script>
+</body>
+</html>

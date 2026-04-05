@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Post Button</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f3f2ef;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.15), 0 2px 3px rgba(0,0,0,0.2);
+            padding: 20px;
+        }
+
+        .post-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid #d0d0d0;
+            border-radius: 24px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .post-button:hover {
+            background-color: #f8f9fa;
+            border-color: #0a66c2;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0a66c2, #004182);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-placeholder {
+            color: #666;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 552px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+            padding: 4px;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .close-button:hover {
+            background-color: #f3f2ef;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .visibility-selector {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            padding: 4px 8px;
+            border-radius: 16px;
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            margin-top: 4px;
+            width: fit-content;
+        }
+
+        .visibility-selector:hover {
+            background-color: #f3f2ef;
+        }
+
+        .post-textarea {
+            width: 100%;
+            min-height: 150px;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            font-family: inherit;
+            resize: none;
+            padding: 0;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .post-textarea::placeholder {
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .media-options {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 16px;
+        }
+
+        .media-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .media-option:hover {
+            background-color: #f3f2ef;
+        }
+
+        .media-option.photo {
+            color: #70b5f9;
+        }
+
+        .media-option.calendar {
+            color: #7fc15e;
+        }
+
+        .media-option.document {
+            color: #e7a33e;
+        }
+
+        .media-option.more {
+            color: #666;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            border-top: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .post-settings {
+            display: flex;
+            align-items: center;
+        }
+
+        .emoji-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .emoji-button:hover {
+            background-color: #f3f2ef;
+        }
+
+        .emoji-picker {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            width: 320px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            padding: 12px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .emoji-picker.active {
+            display: flex;
+        }
+
+        .emoji-picker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .emoji-picker-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .emoji-categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .emoji-category {
+            padding: 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            background: transparent;
+            border: none;
+        }
+
+        .emoji-category.active {
+            background-color: #f3f2ef;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+        }
+
+        .emoji {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .emoji:hover {
+            background-color: #f3f2ef;
+        }
+
+        .post-button-submit {
+            background: #0a66c2;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .post-button-submit:hover {
+            background: #004182;
+        }
+
+        .post-button-submit:disabled {
+            background: rgba(0, 0, 0, 0.25);
+            cursor: not-allowed;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .hidden-file-input {
+            display: none;
+        }
+
+        .image-preview-container {
+            display: none;
+            margin: 16px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-preview-container.active {
+            display: block;
+        }
+
+        .image-preview {
+            position: relative;
+            width: 100%;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            display: block;
+            background-color: #f3f2ef;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .remove-image:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .upload-progress {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .upload-progress.active {
+            display: block;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #0a66c2;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .schedule-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .schedule-button:hover {
+            background-color: #f3f2ef;
+        }
+
+        /* Custom button styling */
+        #myNewButton {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px 16px;
+            background: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="post-button" id="postButton">
+            <div class="avatar">JD</div>
+            <div class="post-placeholder">Start a post</div>
+        </div>
+        
+        <!-- New button -->
+        <button id="myNewButton">
+            Create New Post
+        </button>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close-button" id="closeButton">&times;</button>
+            
+            <div class="modal-body">
+                <div class="user-info">
+                    <div class="avatar">
+                        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202025-06-12%20134333-o5z22Zh3pvLbVQQzWWiROtMmqS2Ev4.png" alt="User profile" onerror="this.src='/placeholder.svg'; this.textContent='AO';">
+                    </div>
+                    <div class="user-details">
+                        <h3>Ajagbe Oladipupo</h3>
+                        <div class="visibility-selector">
+                            Post to Anyone
+                            <svg class="icon" viewBox="0 0 24 24" style="width: 16px; height: 16px;">
+                                <path d="M7 10l5 5 5-5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <textarea 
+                    class="post-textarea" 
+                    id="postTextarea" 
+                    placeholder="What do you want to talk about?"
+                    maxlength="3000"
+                ></textarea>
+
+                <input type="file" id="imageInput" class="hidden-file-input" accept="image/*">
+
+                <div class="image-preview-container" id="imagePreviewContainer">
+                    <div class="image-preview" id="imagePreview"></div>
+                    <div class="upload-progress" id="uploadProgress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="post-settings">
+                    <div class="emoji-button" id="emojiButton" title="Add emoji">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-6c.78 2.34 2.72 4 5 4s4.22-1.66 5-4H7zm1.5-2a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm7 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                        </svg>
+                        
+                        <!-- Emoji Picker -->
+                        <div class="emoji-picker" id="emojiPicker">
+                            <div class="emoji-picker-header">
+                                <div class="emoji-picker-title">Emoji</div>
+                            </div>
+                            <div class="emoji-categories">
+                                <button class="emoji-category active" data-category="frequent">🕒</button>
+                                <button class="emoji-category" data-category="smileys">😀</button>
+                                <button class="emoji-category" data-category="people">👋</button>
+                                <button class="emoji-category" data-category="animals">🐱</button>
+                                <button class="emoji-category" data-category="food">🍔</button>
+                                <button class="emoji-category" data-category="travel">✈️</button>
+                                <button class="emoji-category" data-category="activities">⚽</button>
+                                <button class="emoji-category" data-category="objects">💡</button>
+                                <button class="emoji-category" data-category="symbols">❤️</button>
+                                <button class="emoji-category" data-category="flags">🏁</button>
+                            </div>
+                            <div class="emoji-grid" id="emojiGrid">
+                                <!-- Emojis will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="media-option photo" id="photoButton" title="Add photo">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                        </svg>
+                    </div>
+                    <div class="media-option calendar" title="Add event">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zm-7 5h5v5h-5v-5z"/>
+                        </svg>
+                    </div>
+                    <div class="media-option more" title="More options">
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="schedule-button" title="Schedule post">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                </div>
+                <button class="post-button-submit" id="submitPost" disabled>Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM elements
+        const postButton = document.getElementById('postButton');
+        const myNewButton = document.getElementById('myNewButton');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeButton = document.getElementById('closeButton');
+        const postTextarea = document.getElementById('postTextarea');
+        const submitPost = document.getElementById('submitPost');
+        const imageInput = document.getElementById('imageInput');
+        const photoButton = document.getElementById('photoButton');
+        const imagePreviewContainer = document.getElementById('imagePreviewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadProgress = document.getElementById('uploadProgress');
+        const progressBar = document.getElementById('progressBar');
+        const emojiButton = document.getElementById('emojiButton');
+        const emojiPicker = document.getElementById('emojiPicker');
+        const emojiGrid = document.getElementById('emojiGrid');
+        const emojiCategories = document.querySelectorAll('.emoji-category');
+
+        // Store uploaded image
+        let uploadedImage = null;
+        const maxFileSize = 10 * 1024 * 1024; // 10MB
+
+        // Emoji data by category
+        const emojiData = {
+            frequent: ['👍', '👏', '❤️', '🎉', '🙏', '💯', '😊', '🔥', '😂', '😍', '🤔', '👀', '✅', '👋', '🚀', '💪'],
+            smileys: ['😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃', '😉', '😊', '😇', '😍', '🥰', '😘', '😗', '😚', '😙', '😋', '😛', '😜', '😝', '🤑', '🤗', '🤭', '🤫', '🤔', '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '🤥', '😌', '😔', '😪', '🤤', '😴'],
+            people: ['👋', '🤚', '✋', '🖖', '👌', '🤏', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉', '👆', '🖕', '👇', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏', '🙌', '👐', '🤲', '🤝', '🙏', '💪', '🦾', '🦿', '🦵', '🦶', '👂', '🦻', '👃', '🧠', '🦷', '🦴', '👀', '👁️', '👅', '👄'],
+            animals: ['🐵', '🐒', '🦍', '🦧', '🐶', '🐕', '🦮', '🐩', '🐺', '🦊', '🦝', '🐱', '🐈', '🦁', '🐯', '🐅', '🐆', '🐴', '🐎', '🦄', '🦓', '🦌', '🐮', '🐂', '🐃', '🐄', '🐷', '🐖', '🐗', '🐽', '🐏', '🐑', '🐐', '🐪', '🐫', '🦙', '🦒', '🐘', '🦏', '🦛', '🐭', '🐁', '🐀'],
+            food: ['🍏', '🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝', '🍅', '🍆', '🥑', '🥦', '🥬', '🥒', '🌶️', '🌽', '🥕', '🧄', '🧅', '🥔', '🍠', '🥐', '🥯', '🍞', '🥖', '🥨', '🧀', '🥚', '🍳', '🧈', '🥞', '🧇', '🥓', '🥩', '🍗', '🍖'],
+            travel: ['✈️', '🛫', '🛬', '🛩️', '💺', '🚁', '🚀', '🛸', '🚂', '🚃', '🚄', '🚅', '🚆', '🚇', '🚈', '🚉', '🚊', '🚝', '🚞', '🚋', '🚌', '🚍', '🚎', '🚐', '🚑', '🚒', '🚓', '🚔', '🚕', '🚖', '🚗', '🚘', '🚙', '🚚', '🚛', '🚜', '🏎️', '🏍️', '🛵', '🦽', '🦼', '🛺', '🚲'],
+            activities: ['⚽', '🏀', '🏈', '⚾', '🥎', '🎾', '🏐', '🏉', '🥏', '🎱', '🪀', '🏓', '🏸', '🏒', '🏑', '🥍', '🏏', '🥅', '⛳', '🪁', '🏹', '🎣', '🤿', '🥊', '🥋', '🎽', '🛹', '🛷', '⛸️', '🥌', '🎿', '⛷️', '🏂', '🪂', '🏋️', '🤼', '🤸', '⛹️', '🤺', '🤾', '🏌️', '🏇', '🧘'],
+            objects: ['⌚', '📱', '📲', '💻', '⌨️', '🖥️', '🖨️', '🖱️', '🖲️', '🕹️', '🗜️', '💽', '💾', '💿', '📀', '📼', '📷', '📸', '📹', '🎥', '📽️', '🎞️', '📞', '☎️', '📟', '📠', '📺', '📻', '🎙️', '🎚️', '🎛️', '🧭', '⏱️', '⏲️', '⏰', '🕰️', '⌛', '⏳', '📡', '🔋', '🔌', '💡'],
+            symbols: ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟', '☮️', '✝️', '☪️', '🕉️', '☸️', '✡️', '🔯', '🕎', '☯️', '☦️', '🛐', '⛎', '♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'],
+            flags: ['🏁', '🚩', '🎌', '🏴', '🏳️', '🏳️‍🌈', '🏳️‍⚧️', '🏴‍☠️', '🇦🇨', '🇦🇩', '🇦🇪', '🇦🇫', '🇦🇬', '🇦🇮', '🇦🇱', '🇦🇲', '🇦🇴', '🇦🇶', '🇦🇷', '🇦🇸', '🇦🇹', '🇦🇺', '🇦🇼', '🇦🇽', '🇦🇿', '🇧🇦', '🇧🇧', '🇧🇩', '🇧🇪', '🇧🇫', '🇧🇬', '🇧🇭', '🇧🇮']
+        };
+
+        // Open modal function
+        function openModal() {
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                postTextarea.focus();
+            }, 100);
+        }
+
+        // Open modal for both buttons
+        postButton.addEventListener('click', openModal);
+        myNewButton.addEventListener('click', openModal);
+
+        // Close modal function
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            postTextarea.value = '';
+            clearImage();
+            updateSubmitButton();
+            closeEmojiPicker();
+        }
+
+        // Close modal events
+        closeButton.addEventListener('click', closeModal);
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Update submit button state
+        function updateSubmitButton() {
+            const hasContent = postTextarea.value.trim().length > 0 || uploadedImage !== null;
+            submitPost.disabled = !hasContent;
+        }
+
+        // Textarea event listeners
+        postTextarea.addEventListener('input', () => {
+            updateSubmitButton();
+        });
+
+        postTextarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 400) + 'px';
+        });
+
+        // Image upload functionality
+        function showImagePreview() {
+            imagePreviewContainer.classList.add('active');
+        }
+
+        function hideImagePreview() {
+            imagePreviewContainer.classList.remove('active');
+        }
+
+        function clearImage() {
+            uploadedImage = null;
+            imagePreview.innerHTML = '';
+            hideImagePreview();
+        }
+
+        function validateFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select only image files.');
+                return false;
+            }
+            
+            if (file.size > maxFileSize) {
+                alert('File size must be less than 10MB.');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function addImagePreview(file, dataUrl) {
+            imagePreview.innerHTML = ''; // Clear previous image
+            
+            const img = document.createElement('img');
+            img.src = dataUrl;
+            img.className = 'preview-image';
+            img.alt = file.name;
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-image';
+            removeBtn.innerHTML = '×';
+            removeBtn.title = 'Remove image';
+            
+            removeBtn.addEventListener('click', () => {
+                clearImage();
+                updateSubmitButton();
+            });
+            
+            imagePreview.appendChild(img);
+            imagePreview.appendChild(removeBtn);
+        }
+
+        function simulateUploadProgress() {
+            uploadProgress.classList.add('active');
+            let progress = 0;
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 30;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        uploadProgress.classList.remove('active');
+                        progressBar.style.width = '0%';
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 100);
+        }
+
+        function handleFile(file) {
+            if (!validateFile(file)) return;
+            
+            simulateUploadProgress();
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadedImage = {
+                    file: file,
+                    dataUrl: e.target.result,
+                    name: file.name,
+                    size: file.size
+                };
+                
+                addImagePreview(file, e.target.result);
+                showImagePreview();
+                updateSubmitButton();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // File input change event
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+                e.target.value = ''; // Reset input
+            }
+        });
+
+        // Photo button click - directly open file explorer
+        photoButton.addEventListener('click', () => {
+            imageInput.click();
+        });
+
+        // Submit post
+        submitPost.addEventListener('click', () => {
+            const postContent = postTextarea.value.trim();
+            
+            if (postContent || uploadedImage) {
+                let message = 'Post submitted successfully!\n\n';
+                
+                if (postContent) {
+                    message += `Content: "${postContent}"\n\n`;
+                }
+                
+                if (uploadedImage) {
+                    message += `Image: ${uploadedImage.name} (${(uploadedImage.size / 1024 / 1024).toFixed(2)}MB)\n`;
+                }
+                
+                alert(message);
+                closeModal();
+            }
+        });
+
+        // Media option clicks (except photo)
+        document.querySelectorAll('.media-option:not(.photo)').forEach(option => {
+            option.addEventListener('click', () => {
+                alert('This feature would be implemented in a real LinkedIn application.');
+            });
+        });
+
+        // Schedule button click
+        document.querySelector('.schedule-button').addEventListener('click', () => {
+            alert('Schedule options would open here in a real LinkedIn application.');
+        });
+
+        // Visibility selector click
+        document.querySelector('.visibility-selector').addEventListener('click', () => {
+            alert('Visibility settings would open here in a real LinkedIn application.');
+        });
+
+        // Emoji picker functionality
+        function loadEmojis(category) {
+            emojiGrid.innerHTML = '';
+            const emojis = emojiData[category];
+            
+            emojis.forEach(emoji => {
+                const emojiElement = document.createElement('div');
+                emojiElement.className = 'emoji';
+                emojiElement.textContent = emoji;
+                emojiElement.title = emoji;
+                
+                emojiElement.addEventListener('click', () => {
+                    insertEmoji(emoji);
+                });
+                
+                emojiGrid.appendChild(emojiElement);
+            });
+        }
+
+        function insertEmoji(emoji) {
+            const textarea = postTextarea;
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const before = text.substring(0, start);
+            const after = text.substring(end, text.length);
+            
+            textarea.value = before + emoji + after;
+            textarea.selectionStart = textarea.selectionEnd = start + emoji.length;
+            textarea.focus();
+            updateSubmitButton();
+        }
+
+        function toggleEmojiPicker() {
+            if (emojiPicker.classList.contains('active')) {
+                closeEmojiPicker();
+            } else {
+                openEmojiPicker();
+            }
+        }
+
+        function openEmojiPicker() {
+            emojiPicker.classList.add('active');
+            loadEmojis('frequent'); // Default to frequent emojis
+            
+            // Add click outside to close
+            setTimeout(() => {
+                document.addEventListener('click', closeEmojiPickerOnClickOutside);
+            }, 0);
+        }
+
+        function closeEmojiPicker() {
+            emojiPicker.classList.remove('active');
+            document.removeEventListener('click', closeEmojiPickerOnClickOutside);
+        }
+
+        function closeEmojiPickerOnClickOutside(event) {
+            if (!emojiPicker.contains(event.target) && event.target !== emojiButton) {
+                closeEmojiPicker();
+            }
+        }
+
+        // Emoji button click
+        emojiButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleEmojiPicker();
+        });
+
+        // Emoji category selection
+        emojiCategories.forEach(category => {
+            category.addEventListener('click', () => {
+                // Remove active class from all categories
+                emojiCategories.forEach(cat => cat.classList.remove('active'));
+                
+                // Add active class to clicked category
+                category.classList.add('active');
+                
+                // Load emojis for the selected category
+                loadEmojis(category.dataset.category);
+            });
+        });
+
+        // Initialize
+        updateSubmitButton();
+        loadEmojis('frequent'); // Pre-load emojis for faster display when opened
+    </script>
+</body>
+</html>

@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs | LinkedIn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7skd8hech3p_ybat">
+    <style>
+        /* General Styles & Variables */
+        :root {
+            --bg-color: #f3f2ef;
+            --card-bg: #ffffff;
+            --primary-text: rgba(0, 0, 0, 0.9);
+            --secondary-text: rgba(0, 0, 0, 0.6);
+            --linkedin-blue: #0a66c2;
+            --border-color: #e0e0e0;
+            --green-accent: #057642;
+            --button-primary-hover: #004182;
+            --button-secondary-hover-bg: rgba(10, 102, 194, 0.1);
+            --button-secondary-hover-border: #0a66c2;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--card-bg);
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 52px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .linkedin-logo i {
+            color: var(--linkedin-blue);
+            font-size: 40px;
+        }
+
+        /* JOBS HEADER SPECIFIC */
+        .jobs-search-bar {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-text);
+        }
+
+        .search-input-wrapper input {
+            /* background-color: #eef3f8; */
+            border: none;
+            border-radius: 25px;
+            padding: 0 12px 0 40px;
+            height: 34px;
+            width: 140px;
+            font-size: 14px;
+            border: 1px solid #555;
+        }
+
+        /* END JOBS HEADER */
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* color: var(--secondary-text); */
+            text-decoration: none;
+            /* padding: 0 8px; */
+            font-size: 12px;
+            height: 100%;
+            min-width: 80px;
+            opacity: 0.7;
+            white-space: nowrap;
+            box-sizing: border-box;
+            border-bottom: 2px solid transparent;
+            color: var(--primary-text);
+        }
+
+        .nav-item img {
+            margin-bottom: 3px;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+            color: var(--primary-text);
+            border-bottom: 2px solid black;
+        }
+
+        .nav-profile-pic {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-bottom: 3px;
+        }
+
+        .dropdown span i {
+            font-size: 12px;
+            margin-left: 2px;
+        }
+
+        .nav-divider {
+            height: 52px;
+            width: 1px;
+            background-color: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .nav-premium {
+            max-width: 100px;
+            font-size: 12px;
+            color: black;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            margin: 0 14px;
+        }
+
+        .nav-premium:hover {
+            text-decoration: none;
+        }
+
+        /* For Business Dropdown Styles */
+        .nav-item-wrapper {
+            position: relative;
+            display: flex;
+            height: 100%;
+        }
+
+        .business-dropdown {
+            display: none;
+            /* Hidden by default */
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -50px;
+            width: 580px;
+            max-height: calc(100vh - 70px);
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+            z-index: 101;
+            overflow-y: auto;
+        }
+
+        .business-dropdown.show {
+            display: block;
+            /* Shown with JS */
+        }
+
+        /* Arrow on top of dropdown */
+        .business-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: 90px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--card-bg);
+            filter: drop-shadow(0 -1px 0px rgba(0, 0, 0, 0.08));
+        }
+
+        .business-dropdown-content {
+            display: flex;
+        }
+
+        .dropdown-column {
+            padding: 8px 16px;
+        }
+
+        .apps-column {
+            flex: 1;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .explore-column {
+            flex: 2;
+        }
+
+        .dropdown-column h3 {
+            font-size: 16px;
+            padding: 8px 0;
+            margin: 0;
+        }
+
+        .apps-column h4 {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin: 16px 0 8px;
+        }
+
+        .app-item,
+        .explore-item {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary-text);
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .app-item:hover,
+        .explore-item:hover {
+            background-color: var(--bg-color);
+        }
+
+        .app-item {
+            font-size: 14px;
+            gap: 12px;
+        }
+
+        .app-item i {
+            font-size: 20px;
+            color: var(--linkedin-blue);
+            width: 24px;
+            text-align: center;
+        }
+
+        .explore-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .explore-item h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--primary-text);
+        }
+
+        .explore-item p {
+            font-size: 12px;
+            margin: 2px 0 0;
+            color: var(--secondary-text);
+        }
+
+        /* Custom Scrollbar for Dropdown */
+        .business-dropdown::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .business-dropdown::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .business-dropdown::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .business-dropdown::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1128px;
+            margin: 24px auto;
+            display: grid;
+            gap: 24px;
+        }
+
+        .jobs-layout {
+            grid-template-columns: 300px 1fr;
+            /* Adjusted for 2-column layout */
+            justify-content: center;
+        }
+
+        /* Left Sidebar */
+
+        .profile-bg {
+            height: 56px;
+            background-color: #cde0e5;
+            background-image: url('images/cover-profile.svg');
+            background-size: cover;
+        }
+
+        .profile-info {
+            padding: 20px;
+            position: relative;
+            padding-top: 48px;
+        }
+
+        .profile-pic-wrapper {
+            position: absolute;
+            top: -36px;
+            padding: 2px;
+            /* left: 50%; */
+            /* transform: translateX(-50%); */
+            width: 72px;
+            height: 72px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .profile-pic {
+            width: 72px;
+            border-radius: 50%;
+            height: 72px;
+        }
+
+        .profile-info .name {
+            margin: 0;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .profile-info p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            /* color: var(--primary-text); */
+        }
+
+        .location{
+            color: var(--secondary-text);
+        }
+        .profile-info .school {
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .jobs-nav-card {
+            margin-top: 8px;
+        }
+
+        .jobs-nav-card ul {
+            list-style: none;
+            padding: 8px 0;
+            margin: 0;
+        }
+
+        .jobs-nav-card li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .jobs-nav-card li a i {
+            font-size: 18px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .jobs-nav-card li a:hover {
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+        }
+
+        .post-job-link {
+            display: block;
+            /* padding: 12px; */
+            text-align: center;
+            color: var(--linkedin-blue) !important;
+            font-weight: 600;
+            text-decoration: none;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            margin-top: 8px;
+            /* border-radius: 8px; */
+        }
+
+        .post-job-link a {
+            margin: 16px 0;
+            color: var(--linkedin-blue) !important;
+        }
+
+        .post-job-link a:hover {
+            text-decoration: underline;
+            background-color: #eaf4fe;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .sidebar-footer a {
+            color: var(--secondary-text);
+            font-size: 12px;
+            text-decoration: none;
+            margin: 0 4px 8px;
+            display: inline-block;
+        }
+
+        .sidebar-footer a:hover {
+            color: var(--linkedin-blue);
+            text-decoration: underline;
+        }
+
+        .sidebar-footer .copyright {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin-top: 16px;
+        }
+
+        .linkedin-text-logo {
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .linkedin-text-logo i {
+            color: var(--card-bg);
+            background-color: #000;
+            font-size: 11px;
+            padding: 1px;
+            border-radius: 2px;
+            vertical-align: middle;
+        }
+
+
+        /* Center Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-close-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--secondary-text);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 50%;
+            line-height: 1;
+        }
+
+        .card-close-btn:hover {
+            background-color: var(--bg-color);
+        }
+
+        /* Prompt Cards */
+        .job-search-prompt-card,
+        .verify-prompt-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .prompt-text {
+            flex-grow: 1;
+        }
+
+        .prompt-text h3 {
+            margin: 0 0 4px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .prompt-text p {
+            margin: 0 0 18px;
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        .prompt-image {
+            width: 130px;
+            height: auto;
+            margin-right: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--linkedin-blue);
+            color: white;
+            border: 1px solid var(--linkedin-blue);
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--button-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--linkedin-blue);
+            border: 1px solid var(--linkedin-blue);
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--button-secondary-hover-bg);
+            border: 2px solid var(--button-secondary-hover-border);
+            padding: 7px 15px;
+        }
+
+        .verify-prompt-card .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Job Picks Card */
+        .job-picks-card {
+            padding: 16px;
+        }
+
+        .card-header h3 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+
+        .card-header p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        .job-listing {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        .job-listing-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .job-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .job-details {
+            flex-grow: 1;
+        }
+
+        .job-details h4 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--linkedin-blue);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .job-details h4:hover {
+            text-decoration: underline;
+        }
+
+        .job-details h4 i {
+            color: var(--green-accent);
+            font-size: 12px;
+        }
+
+        .job-details p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--primary-text);
+        }
+
+        .job-details p:first-of-type {
+            color: var(--primary-text);
+        }
+
+        .job-details .job-meta-tag {
+            font-size: 12px;
+            color: var(--secondary-text);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .job-details .job-meta-tag.green {
+            color: var(--green-accent);
+        }
+
+        .job-details .job-meta-tag i.fa-linkedin {
+            color: var(--linkedin-blue);
+        }
+
+        .job-listing-item .card-close-btn {
+            top: 12px;
+            right: -8px;
+        }
+
+        .card-footer {
+            text-align: center;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card-footer a {
+            color: var(--secondary-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .card-footer a:hover {
+            color: var(--linkedin-blue);
+        }
+
+        /* Suggested Searches */
+        .suggested-searches-card {
+            padding: 16px;
+        }
+
+        .search-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .search-tag {
+            background-color: #eef3f8;
+            border-radius: 24px;
+            padding: 8px 12px;
+            color: var(--secondary-text);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .search-tag:hover {
+            background-color: #e0e0e0;
+            color: var(--primary-text);
+        }
+
+        /* Premium Card */
+        .premium-card {
+            border-top: 4px solid #f8c77e;
+        }
+
+        .premium-header {
+            padding: 16px;
+        }
+
+        .premium-label {
+            color: var(--premium-gold);
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .premium-header h3 {
+            font-size: 20px;
+            font-weight: 400;
+            margin: 8px 0 4px;
+        }
+
+        .premium-header p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        .stand-out-section {
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stand-out-section h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .premium-visuals {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+        }
+
+        .premium-visuals .fa-circle-user {
+            font-size: 48px;
+            color: #cacccf;
+        }
+
+        .member-photos {
+            display: flex;
+        }
+
+        .member-photos img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .member-photos img:not(:first-child) {
+            margin-left: -12px;
+        }
+
+        .premium-visuals span {
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        .btn-premium-cta {
+            background-color: transparent;
+            border: 1px solid var(--premium-gold);
+            border-radius: 24px;
+            padding: 6px 16px;
+            font-weight: 600;
+            color: var(--premium-gold);
+            cursor: pointer;
+        }
+
+        .btn-premium-cta:hover {
+            background-color: #f7ede2;
+            border-width: 2px;
+        }
+
+        .trial-info {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin: 8px 0 0;
+        }
+
+        /* Job Listing (shared) */
+        .job-listing {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .job-listing-item {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .job-listing-item:hover {
+            background-color: var(--bg-color);
+        }
+
+        .job-logo {
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+        }
+
+        .job-logo-placeholder {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--linkedin-blue);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .job-details {
+            flex-grow: 1;
+        }
+
+        .job-details h4 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--linkedin-blue);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .job-details h4:hover {
+            text-decoration: underline;
+        }
+
+        .job-details p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--primary-text);
+        }
+
+        .job-details .job-meta-tag {
+            font-size: 12px;
+            color: var(--secondary-text);
+        }
+
+        .job-listing-item .card-close-btn {
+            top: 12px;
+            right: 8px;
+        }
+
+        .card-footer {
+            text-align: center;
+            padding: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .card-footer a {
+            color: var(--secondary-text);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .card-footer a:hover {
+            color: var(--linkedin-blue);
+        }
+
+        /* Collections Card */
+        .collections-card .job-listing-item {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .collection-links {
+            display: flex;
+            justify-content: space-around;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .collection-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-weight: 600;
+        }
+
+        .collection-item i {
+            font-size: 24px;
+        }
+
+        .collection-item:hover {
+            color: var(--primary-text);
+        }
+
+        .profile-dropdown {
+            display: none;
+            position: absolute;
+            right: -20px;
+            top: 100%;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.219);
+            border-radius: 8px 0 8px 8px;
+            background: #fff;
+            border: 1px solid #ccc;
+            margin: 15px;
+            width: 280px;
+            z-index: 100;
+        }
+        .profile-container {
+            position: relative;
+        }
+        .profile-contain {
+            padding-bottom: 5px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .profile-info p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .profile-info span {
+            font-size: 14px;
+        }
+        .profile-contain img {
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+        }
+        .profile-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        .profile-buttons button {
+            border: none;
+            padding: 3px 10px;
+            font-weight: 600;
+            width: 50%;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        button.view {
+            color: #0a66c2;
+            border: 1px solid #0a66c2;
+            transition: all ease-in-out;
+        }
+        button.view:hover {
+            color: #033b74;
+            outline: 1px solid #033b74;
+        }
+        button.verify {
+            color: #fff;
+            background: #0a66c2;
+        }
+        button.verify:hover {
+            background: #033b74;
+        }
+        .account {
+            padding: 12px 12px 6px;
+            border-bottom: 1px solid #ccc;
+        }
+        .account h4 {
+            margin-bottom: 5px;
+        }
+        .account p {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #ccc;
+        }
+        .account p a {
+            color: #666666;
+        }
+        .account p a:hover {
+            color: #0a66c2;
+        }
+        .account img {
+            margin-right: 5px;
+        }
+        .profile-link {
+            color: #666666;
+            font-size: 15px;
+        }
+        .profile-link:hover {
+            text-decoration: underline;
+        }
+        .manage {
+            padding: 6px 12px;
+            border-bottom: 1px solid #ccc;
+        }
+        .logout {
+            padding: 6px 12px;
+        }
+        .profile-dropdown.show {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header jobs-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="#" class="linkedin-logo">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <div class="jobs-search-bar">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Title, skill, or company">
+                    </div>
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" placeholder="City, state, or zip code">
+                    </div>
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="#" class="nav-item">
+                    <!-- <i class="fa-solid fa-house"></i> -->
+                    <img src="images/home.svg" alt="">
+                    <span>Home</span>
+                </a>
+                <a href="network.php" class="nav-item">
+                    <img src="images/people.svg" alt="">
+                    <!-- <i class="fa-solid fa-user-group"></i> -->
+                    <span>My Network</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <img src="images/job.svg" alt="">
+                    <!-- <i class="fa-solid fa-briefcase"></i> -->
+                    <span>Jobs</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/message.svg" alt="">
+                    <!-- <i class="fa-solid fa-comment-dots"></i> -->
+                    <span>Messaging</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/bellicon.svg" alt="">
+                    <!-- <i class="fa-solid fa-bell"></i> -->
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item dropdown profile-container" id="profile-link">
+                    <img src="images/profile.jpg" alt="user" class="nav-profile-pic profile-icon">
+                    <span>Me <i class="fa-solid fa-caret-down"></i></span>
+                </a>
+                <div class="nav-divider"></div>
+                <!-- For Business Dropdown Wrapper -->
+                <div class="nav-item-wrapper">
+                    <a href="#" class="nav-item dropdown" id="business-link">
+                        <img src="images/squares.svg" alt="">
+                        <!-- <i class="fa-solid fa-grip"></i> -->
+                        <span>For Business <i class="fa-solid fa-caret-down"></i></span>
+                    </a>
+                    <!-- The Dropdown Menu -->
+                    <div class="business-dropdown" id="business-dropdown">
+                        <div class="business-dropdown-content">
+                            <div class="dropdown-column apps-column">
+                                <h3>My Apps</h3>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-compass"></i> Find Leads
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-users"></i> Groups
+                                </a>
+                                <h4>Talent</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-chart-simple"></i> Talent Insights
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-file-lines"></i> Post a job
+                                </a>
+                                <h4>Sales</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-check-to-slot"></i> Services Marketplace
+                                </a>
+                                <h4>Marketing</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-bullseye"></i> Advertise
+                                </a>
+                            </div>
+                            <div class="dropdown-column explore-column">
+                                <h3>Explore more for business</h3>
+                                <a href="#" class="explore-item">
+                                    <h4>Hire on LinkedIn</h4>
+                                    <p>Find, attract and recruit talent</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Sell with LinkedIn</h4>
+                                    <p>Unlock sales opportunities</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Post a job with AI</h4>
+                                    <p>Let AI help shortlist applicants</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Advertise on LinkedIn</h4>
+                                    <p>Acquire customers and grow your business</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Get started with Premium</h4>
+                                    <p>Expand and leverage your network</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Learn with LinkedIn</h4>
+                                    <p>Courses to develop your employees</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Admin Center</h4>
+                                    <p>Manage billing and account details</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="nav-item nav-premium">
+                    <img src="images/premium.png" width="20px" alt="">
+                    Try Premium for NGN0
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container jobs-layout">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="card profile-card">
+                <div class="profile-bg"></div>
+                <div class="profile-info">
+                    <div class="profile-pic-wrapper">
+                        <img src="images/profile.jpg" alt="Ajagbe Oladipupo" class="profile-pic">
+                    </div>
+                    <p class="name">Ajagbe Oladipupo</p>
+                    <p class="location">Lagos, Lagos State</p>
+                    <p class="school"><i class="fa-solid fa-building-columns"></i> GlobalTech World Institute</p>
+                </div>
+            </div>
+            <div class="card jobs-nav-card">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-list"></i> Preferences</a></li>
+                    <li><a href="#"><i class="fa-solid fa-bookmark"></i> My jobs</a></li>
+                    <li><a href="#"><img src="images/premium.png" alt="" width="20px"> My Career Insights</a></li>
+                    <li class="post-job-link"><a href="#"><i class="fa-solid fa-pen-to-square"></i> Post a free job</a></li>
+                </ul>
+            </div>
+            
+            <footer class="sidebar-footer">
+                <a href="#">About</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy & Terms <i class="fa-solid fa-caret-down"></i></a>
+                <a href="#">Ad Choices</a>
+                <a href="#">Advertising</a>
+                <a href="#">Business Services <i class="fa-solid fa-caret-down"></i></a>
+                <a href="#">Get the LinkedIn app</a>
+                <a href="#">More</a>
+                <p class="copyright">
+                    <span class="linkedin-text-logo">Linked<i class="fa-brands fa-linkedin"></i></span>
+                    LinkedIn Corporation © 2025
+                </p>
+            </footer>
+        </aside>
+
+        <!-- Center Content -->
+        <section class="main-content">
+            <div class="card job-search-prompt-card">
+                <div class="prompt-text">
+                    <h3>Ajagbe, are you looking for a new job?</h3>
+                    <p>Add your preferences to find relevant jobs and get notified about new open roles.</p>
+                    <div class="prompt-buttons">
+                        <button class="btn-primary">Actively looking</button>
+                        <button class="btn-secondary">Casually browsing</button>
+                    </div>
+                </div>
+                <img src="images/causual-browsing.svg" alt="Job search illustration" class="prompt-image">
+                <button class="card-close-btn">×</button>
+            </div>
+
+            <div class="card job-picks-card">
+                <div class="card-header">
+                    <h3>Top job picks for you</h3>
+                    <p>Based on your profile, preferences, and activity like applies, searches, and saves</p>
+                </div>
+                <ul class="job-listing">
+                    <li class="job-listing-item">
+                        <img src="images/getbusha_logo.jpg" alt="AVID Service Hub" class="job-logo">
+                        <div class="job-details">
+                            <h4>Senior Creative Designer</h4>
+                            <p>AVID Service Hub · Lagos State, Nigeria (Remote)</p>
+                            <p class="job-meta-tag green"><i class="fa-solid fa-circle-check"></i> Actively reviewing
+                                applicants</p>
+                            <p class="job-meta-tag">Promoted · <i class="fa-brands fa-linkedin"></i> Easy Apply</p>
+                        </div>
+                        <button class="card-close-btn">×</button>
+                    </li>
+                    <li class="job-listing-item">
+                        <img src="images/1750442808442.jpg" alt="RocketDevs" class="job-logo">
+                        <div class="job-details">
+                            <h4>Full Stack Developer</h4>
+                            <p>RocketDevs · Lagos, Lagos State, Nigeria (Remote)</p>
+                            <p class="job-meta-tag">Promoted</p>
+                        </div>
+                        <button class="card-close-btn">×</button>
+                    </li>
+                    <li class="job-listing-item">
+                        <img src="images/1687539369289.jpg" alt="Elite Software Automation" class="job-logo">
+                        <div class="job-details">
+                            <h4>Software Design Engineer <i class="fa-solid fa-circle-check" title="Verified"></i></h4>
+                            <p>Elite Software Automation · Nigeria (Remote) · $50K/yr - $100K/yr</p>
+                            <p class="job-meta-tag">Promoted</p>
+                        </div>
+                        <button class="card-close-btn">×</button>
+                    </li>
+                </ul>
+                <div class="card-footer">
+                    <a href="#">Show all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="card verify-prompt-card">
+                <div class="prompt-text">
+                    <h3>Verify to stand out in your job search</h3>
+                    <p>Verified members get 80% more profile views on average.</p>
+                    <button class="btn-primary"><i class="fa-solid fa-circle-check"></i> Verify now</button>
+                </div>
+                <img src="images/verify-members.svg" alt="Verification illustration" class="prompt-image">
+                <button class="card-close-btn">×</button>
+            </div>
+
+
+            <!-- Center Content -->
+            <section class="main-content">
+                <div class="card suggested-searches-card">
+                    <div class="card-header">
+                        <h3>Suggested job searches</h3>
+                    </div>
+                    <div class="search-tags">
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> remote</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Full Stack
+                            Engineer</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Javascript
+                            Developer</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Back End
+                            Developer</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Mobile Engineer</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Mobile Application
+                            Developer</a>
+                        <a href="#" class="search-tag"><i class="fa-solid fa-magnifying-glass"></i> Frontend
+                            Developer</a>
+                    </div>
+                    <button class="card-close-btn">×</button>
+                </div>
+
+                <div class="card premium-card">
+                    <div class="premium-header">
+                        <span class="premium-label"><i class="fa-solid fa-square-poll-vertical"></i> PREMIUM</span>
+                        <h3>Jobs where you'd be a top applicant</h3>
+                        <p>Based on your chances of hearing back</p>
+                    </div>
+                    <div class="stand-out-section">
+                        <h4>Stand out to recruiters with jobs personalized for you</h4>
+                        <div class="premium-visuals">
+                            <i class="fa-solid fa-circle-user"></i>
+                            <div class="member-photos">
+                                <img src="images/profile.jpg" alt="member 1">
+                                <img src="images/profile.jpg" alt="member 2">
+                                <img src="images/profile.jpg" alt="member 3">
+                            </div>
+                            <span>Millions of members use Premium</span>
+                        </div>
+                        <button class="btn-premium-cta">Try Premium for NGN0</button>
+                        <p class="trial-info">1-month free with 24/7 support. Cancel anytime. We'll remind you 7 days
+                            before your trial ends.</p>
+                    </div>
+                    <ul class="job-listing">
+                        <li class="job-listing-item">
+                            <img src="images/1687539369289.jpg" alt="RocketDevs" class="job-logo">
+                            <div class="job-details">
+                                <h4>Full Stack Developer</h4>
+                                <p>RocketDevs · Lagos State, Nigeria (Remote)</p>
+                                <p class="job-meta-tag">2 days ago</p>
+                            </div>
+                            <button class="card-close-btn">×</button>
+                        </li>
+                        <li class="job-listing-item">
+                            <div class="job-logo-placeholder">L</div>
+                            <div class="job-details">
+                                <h4>Junior Frontend Developer</h4>
+                                <p>Loubby AI · Nigeria (Remote)</p>
+                                <p class="job-meta-tag">1 week ago</p>
+                            </div>
+                            <button class="card-close-btn">×</button>
+                        </li>
+                    </ul>
+                    <div class="card-footer">
+                        <a href="#">Show all <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </section>
+        </section>
+        </section>
+    </main>
+
+    <div class="profile-dropdown">
+        <div class="Profile-item">
+            <div class="profile-head">
+                <div class="profile-contain">
+                    <img src="images/profile.jpg" alt="Profile Picture" class="pic" />
+                    <div class="profile-info">
+                        <p class="name">Ajagbe Oladipupo</p>
+                        <span class="profile-bio">--</span>
+                    </div>
+                </div>
+                <div class="profile-buttons">
+                    <button class="view">View Profile</button>
+                    <button class="verify">Verify</button>
+                </div>
+            </div>
+            <div class="account">
+                <h4>Account</h4>
+                <p>
+                    <img src="images/premium.png" width="24" alt="" /><a href="">Try 1 month of Premium for NGN0</a>
+                </p>
+                <ul>
+                    <li>
+                        <a class="profile-link" href="">Setting & Privacy</a>
+                    </li>
+                    <li><a class="profile-link" href="">Help</a></li>
+                    <li><a class="profile-link" href="">Language</a></li>
+                </ul>
+            </div>
+            <div class="manage">
+                <h4>Manage</h4>
+                <ul>
+                    <li>
+                        <a class="profile-link" href="">Post & Activities</a>
+                    </li>
+                    <li>
+                        <a class="profile-link" href="">Job Posting Account</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="logout">
+                <a class="profile-link" href="logout.php">Sign Out</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add your JavaScript code here
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Reusable logic for closing cards ---
+            const closeButtons = document.querySelectorAll('.card-close-btn');
+
+            closeButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    // Find the closest parent card and hide it
+                    const card = event.target.closest('.card');
+                    if (card) {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            // NOTE: The "For Business" dropdown logic from the previous step
+            // would still be here in a real application, as the header is persistent.
+            // For this demonstration, we focus on the new functionality.
+
+        });
+
+        // Profile dropdown functionality
+        function toggleDropdown() {
+            const dropdown = document.querySelector(".profile-dropdown");
+            dropdown.classList.toggle("show");
+        }
+
+        document.getElementById('profile-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleDropdown();
+        });
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.profile-icon') && !event.target.matches('.profile-link') && !event.target.matches('.dropbtn')) {
+                const dropdowns = document.getElementsByClassName("profile-dropdown");
+                for (let i = 0; i < dropdowns.length; i++) {
+                    const openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains("show")) {
+                        openDropdown.classList.remove("show");
+                    }
+                }
+            }
+        };
+    </script>
+
+</body>
+
+</html>

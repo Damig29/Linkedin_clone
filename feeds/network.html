@@ -1,0 +1,1177 @@
+<?php
+include '../inc/connection.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../fontawesome-free-6.5.2-web/css/all.min.css">
+    <link rel="icon" href="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7skd8hech3p_yTm">
+  <title>My Network | LinkedIn</title>
+  <style>
+    /* General Setup and Fonts */
+:root {
+    --linkedin-blue: #0A66C2;
+    --linkedin-bg-color: #f3f2ef;
+    --card-bg-color: #ffffff;
+    --text-color: rgba(0, 0, 0, 0.9);
+    --text-color-secondary: rgba(0, 0, 0, 0.6);
+    --border-color: #e0e0e0;
+}
+
+body {
+    font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+    background-color: var(--linkedin-bg-color);
+    margin: 0;
+    /* padding-top: 52px; */
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color-secondary);
+}
+
+/* Header */
+.header {
+    background-color: #ffffff;
+    padding: 0 24px;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 52px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.linkedin-logo i {
+    color: var(--linkedin-blue);
+    font-size: 34px;
+    margin-right: 8px;
+}
+
+.search-bar {
+    position: relative;
+}
+
+.search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-color-secondary);
+    font-size: 14px;
+}
+
+.search-bar input {
+    background-color: #eef3f8;
+    border: none;
+    border-radius: 4px;
+    padding: 0 12px 0 40px;
+    height: 34px;
+    width: 280px;
+    font-size: 14px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* color: var(--text-color-secondary); */
+    text-decoration: none;
+    padding: 0 12px;
+    font-size: 12px;
+    height: 100%;
+    min-width: 80px;
+    opacity: 0.7;
+    box-sizing: border-box;
+    border-bottom: 2px solid transparent;
+    color: var(--text-color);
+}
+
+.nav-item img {
+    margin-bottom: 3px;
+}
+
+.nav-item:hover {
+    opacity: 1;
+}
+
+.nav-item.active {
+    opacity: 1;
+    color: var(--text-color);
+    border-bottom: 2px solid black;
+}
+
+.nav-profile-pic {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-bottom: 3px;
+}
+
+.dropdown span i {
+    font-size: 12px;
+    margin-left: 2px;
+}
+
+.nav-divider {
+    height: 52px;
+    width: 1px;
+    background-color: #e0e0e0;
+    margin: 0 4px;
+}
+
+.nav-premium {
+    max-width: 100px;
+    font-size: 12px;
+    color: #915907;
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0 12px;
+}
+.nav-premium:hover {
+    text-decoration: none;
+}
+
+/* For Business Dropdown Styles */
+.nav-item-wrapper {
+    position: relative;
+    display: flex;
+    height: 100%;
+}
+
+.business-dropdown {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: calc(100% + 10px);
+    right: -50px;
+    width: 580px;
+    max-height: calc(100vh - 70px);
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid #e0e0e0;
+    z-index: 101;
+    overflow-y: auto;
+}
+
+.business-dropdown.show {
+    display: block; /* Shown with JS */
+}
+
+/* Arrow on top of dropdown */
+.business-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 90px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid #ffffff;
+    filter: drop-shadow(0 -1px 0px rgba(0,0,0,0.08));
+}
+
+.business-dropdown-content {
+    display: flex;
+}
+
+.dropdown-column {
+    padding: 8px 16px;
+}
+
+.apps-column {
+    flex: 1;
+    border-right: 1px solid #e0e0e0;
+}
+.explore-column {
+    flex: 2;
+}
+
+.dropdown-column h3 {
+    font-size: 16px;
+    padding: 8px 0;
+    margin: 0;
+}
+.apps-column h4 {
+    font-size: 12px;
+    color: var(--text-color-secondary);
+    margin: 16px 0 8px;
+}
+
+.app-item, .explore-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 8px;
+    border-radius: 4px;
+}
+.app-item:hover, .explore-item:hover {
+    background-color: var(--bg-color);
+}
+
+.app-item {
+    font-size: 14px;
+    gap: 12px;
+}
+.app-item i {
+    font-size: 20px;
+    color: var(--linkedin-blue);
+    width: 24px;
+    text-align: center;
+}
+
+.explore-item {
+    flex-direction: column;
+    align-items: flex-start;
+}
+.explore-item h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-color);
+}
+.explore-item p {
+    font-size: 12px;
+    margin: 2px 0 0;
+    color: var(--text-color-secondary);
+}
+
+/* Custom Scrollbar for Dropdown */
+.business-dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+.business-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+.business-dropdown::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+.business-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Main Content Layout */
+.main-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    max-width: 1128px;
+    margin: 24px auto;
+    padding: 0 24px;
+    align-items: start;
+}
+
+/* Generic Card Style */
+.card {
+    background-color: var(--card-bg-color);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 12px;
+}
+
+/* Left Sidebar */
+.left-sidebar {
+    position: sticky;
+    top: 76px; /* Header height + margin */
+}
+
+.network-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.network-stats {
+    display: flex;
+    justify-content: space-between;
+}
+
+.network-stats a {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0;
+    color: var(--text-color);
+    font-size: 13px;
+}
+.network-stats span {
+    color: var(--linkedin-blue);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.show-more {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-color);
+    padding: 8px;
+    border-top: 1px solid #e0e0e0;
+    margin: 8px -12px -12px -12px;
+    font-weight: 600;
+}
+.show-more:hover {
+    background-color: #f3f2ef;
+}
+
+.ad-card img {
+    width: 100%;
+    display: block;
+}
+.ad-card .ad-header {
+    text-align: right;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text-color-secondary);
+}
+.ad-card .ad-header i {
+    cursor: pointer;
+    margin-left: 4px;
+}
+
+.ad-card .ad-content {
+    text-align: center;
+    font-size: 14px;
+}
+
+.premium-promo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.premium-promo img {
+    width: 70px;
+    height: 70px;
+}
+.promo-text {
+    font-weight: 600;
+}
+
+.btn:not(.btn-connect, .btn-grey) {
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid;
+    background-color: transparent;
+}
+
+.btn-outline {
+    color: var(--linkedin-blue);
+    border-color: var(--linkedin-blue);
+}
+.btn-outline:hover {
+    background-color: rgba(10, 102, 194, 0.1);
+    outline: 1px solid var(--linkedin-blue);
+}
+
+.sidebar-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    font-size: 12px;
+}
+.sidebar-footer a {
+    color: var(--text-color-secondary);
+}
+.sidebar-footer a:hover {
+    text-decoration: underline;
+    color: var(--linkedin-blue);
+}
+.copyright {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+.copyright img {
+    height: 14px;
+    margin-right: 4px;
+}
+
+/* Right Content */
+.invitation-notification {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    font-size: 16px;
+}
+.invitation-notification a {
+    font-weight: 600;
+}
+.requesting-connection{
+    gap: 10px;
+    margin-top: 16px;
+    justify-content: space-between;
+}
+.invite-completion{
+    padding: 16px;
+    margin: 0;
+    background-color: #0a66c207;
+    border-top: 1px solid #e0e0e0;
+}
+.invite-completion div {
+    display: flex;
+    align-items: center;
+}
+.accepted-connection img {
+    width: 28px;
+    height: 28px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.accepted-connection {
+    font-size: 14px;
+    gap: 10px;
+}
+.requesting-connection img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.requesting-connection p {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 600;
+}
+.requesting-connection span {
+    font-size: 12px;
+}
+.requesting-connection .btn {
+    font-size: 14px;
+    padding: 8px 16px;
+}
+.btn-grey{
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: #4e4e4e;
+    background-color: transparent;
+}
+.btn-grey:hover{
+    background-color: #ececec;
+}
+.suggestions-card {
+    padding: 16px;
+}
+.suggestions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.suggestions-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-color-secondary);
+}
+.suggestions-header a {
+    font-weight: 600;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* User Card */
+.user-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.2s;
+}
+.user-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.user-card-background {
+    height: 56px;
+    background-size: cover;
+    background-position: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.close-btn:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+.user-profile-pic {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-top: -48px;
+    object-fit: cover;
+    position: relative;
+    background-color: white;
+}
+
+.user-card-info {
+    padding: 12px;
+    padding-top: 8px;
+}
+.user-card-info h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+.user-card-info h3:hover {
+    text-decoration: underline;
+    color: var(--linkedin-blue);
+}
+
+.verified-icon {
+    color: #8f5849;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.user-card-info p {
+    font-size: 14px;
+    color: var(--text-color-secondary);
+    margin: 4px 0 12px 0;
+    height: 3em; /* Limit to 2 lines */
+    overflow: hidden;
+}
+
+.mutual-connection {
+    font-size: 12px;
+    color: var(--text-color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.mutual-connection img {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+.btn-connect {
+    border-radius: 24px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid;
+    background-color: transparent;
+}
+.btn-connect {
+    width: 100%;
+    color: var(--linkedin-blue);
+    border-color: var(--linkedin-blue);
+}
+.btn-connect i {
+    margin-right: 4px;
+}
+.btn-connect:hover {
+    color: #004182;
+    background-color: #EAF5FF;
+    border-color: #004182;
+    outline: 1px solid #004182;
+    /* box-shadow: inset 0 0 0 1px var(--linkedin-blue); */
+}
+
+/* Messaging Widget */
+.messaging-widget {
+    position: fixed;
+    bottom: 0;
+    right: 24px;
+    width: 288px;
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+.messaging-widget:hover {
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.widget-header .profile-pic-small {
+    margin-right: 8px;
+    width: 32px;
+    height: 32px;
+}
+
+.widget-controls {
+    display: flex;
+    gap: 16px;
+    color: var(--text-color-secondary);
+}
+.widget-controls i {
+    cursor: pointer;
+}
+
+.profile-dropdown {
+  display: none;
+  position: absolute;
+  right: -20px;
+  top: 100%;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.219);
+  border-radius: 8px 0 8px 8px;
+  background: #fff;
+  border: 1px solid #ccc;
+  margin: 15px;
+  width: 280px;
+  z-index: 100;
+}
+.profile-container {
+  position: relative;
+}
+.profile-contain {
+  padding-bottom: 5px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.profile-info p {
+  font-size: 16px;
+  font-weight: 600;
+}
+.profile-info span {
+  font-size: 14px;
+}
+.profile-contain img {
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+.profile-buttons {
+  display: flex;
+  gap: 5px;
+}
+.profile-buttons button {
+  border: none;
+  padding: 3px 10px;
+  font-weight: 600;
+  width: 50%;
+  border-radius: 20px;
+  cursor: pointer;
+}
+button.view {
+  color: #0a66c2;
+  border: 1px solid #0a66c2;
+  transition: all ease-in-out;
+}
+button.view:hover {
+  color: #033b74;
+  outline: 1px solid #033b74;
+}
+button.verify {
+  color: #fff;
+  background: #0a66c2;
+}
+button.verify:hover {
+  background: #033b74;
+}
+.account {
+  padding: 12px 12px 6px;
+  border-bottom: 1px solid #ccc;
+}
+.account h4 {
+  margin-bottom: 5px;
+}
+.account p {
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: #ccc;
+}
+.account p a {
+  color: #666666;
+}
+.account p a:hover {
+  color: #0a66c2;
+}
+.account img {
+  margin-right: 5px;
+}
+.profile-link {
+  color: #666666;
+  font-size: 15px;
+}
+.profile-link:hover {
+  text-decoration: underline;
+}
+.manage {
+  padding: 6px 12px;
+  border-bottom: 1px solid #ccc;
+}
+.logout {
+  padding: 6px 12px;
+}
+.profile-dropdown.show {
+  display: block !important;
+}
+  </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="#" class="linkedin-logo">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <nav class="header-right">
+                <a href="#" class="nav-item">
+                    <!-- <i class="fa-solid fa-house"></i> -->
+                    <img src="images/home.svg" alt="">        
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <img src="images/people.svg" alt="">
+                    <!-- <i class="fa-solid fa-user-group"></i> -->
+                    <span>My Network</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/job.svg" alt="">
+                    <!-- <i class="fa-solid fa-briefcase"></i> -->
+                    <span>Jobs</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/message.svg" alt="">
+                    <!-- <i class="fa-solid fa-comment-dots"></i> -->
+                    <span>Messaging</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <img src="images/bellicon.svg" alt="">
+                    <!-- <i class="fa-solid fa-bell"></i> -->
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item dropdown profile-container" id="profile-link">
+                    <img src="images/profile.jpg" alt="user" class="nav-profile-pic profile-icon">
+                    <span>Me <i class="fa-solid fa-caret-down"></i></span>
+                </a>
+                <div class="nav-divider"></div>
+                <!-- For Business Dropdown Wrapper -->
+                <div class="nav-item-wrapper">
+                    <a href="#" class="nav-item dropdown" id="business-link">
+                        <img src="images/squares.svg" alt="">
+                        <!-- <i class="fa-solid fa-grip"></i> -->
+                        <span>For Business <i class="fa-solid fa-caret-down"></i></span>
+                    </a>
+                    <!-- The Dropdown Menu -->
+                    <div class="business-dropdown" id="business-dropdown">
+                        <div class="business-dropdown-content">
+                            <div class="dropdown-column apps-column">
+                                <h3>My Apps</h3>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-compass"></i> Find Leads
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-users"></i> Groups
+                                </a>
+                                <h4>Talent</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-chart-simple"></i> Talent Insights
+                                </a>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-file-lines"></i> Post a job
+                                </a>
+                                <h4>Sales</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-check-to-slot"></i> Services Marketplace
+                                </a>
+                                <h4>Marketing</h4>
+                                <a href="#" class="app-item">
+                                    <i class="fa-solid fa-bullseye"></i> Advertise
+                                </a>
+                            </div>
+                            <div class="dropdown-column explore-column">
+                                <h3>Explore more for business</h3>
+                                <a href="#" class="explore-item">
+                                    <h4>Hire on LinkedIn</h4>
+                                    <p>Find, attract and recruit talent</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Sell with LinkedIn</h4>
+                                    <p>Unlock sales opportunities</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Post a job with AI</h4>
+                                    <p>Let AI help shortlist applicants</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Advertise on LinkedIn</h4>
+                                    <p>Acquire customers and grow your business</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Get started with Premium</h4>
+                                    <p>Expand and leverage your network</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Learn with LinkedIn</h4>
+                                    <p>Courses to develop your employees</p>
+                                </a>
+                                <a href="#" class="explore-item">
+                                    <h4>Admin Center</h4>
+                                    <p>Manage billing and account details</p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="nav-item nav-premium">
+                    <img src="images/premium.png" width="20px" alt="">
+                    Try Premium for NGN0
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="network-title">Network overview</h2>
+                    <div class="network-stats">
+                        <a href="#"><span>9</span> Invites sent</a>
+                        <a href="#"><span>11</span> Connections</a>
+                        <a href="#"><span>41</span> Following</a>
+                    </div>
+                    <a href="#" class="show-more">Show more <i class="fas fa-chevron-down"></i></a>
+                </div>
+            </div>
+
+            <div class="card ad-card">
+                <img src="images/linkexads.png" alt="">
+            </div>
+            <footer class="sidebar-footer">
+                <a href="#">About</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy & Terms <i class="fas fa-chevron-down"></i></a>
+                <a href="#">Ad Choices</a>
+                <a href="#">Advertising</a>
+                <a href="#">Business Services <i class="fas fa-chevron-down"></i></a>
+                <a href="#">Get the LinkedIn app</a>
+                <a href="#">More</a>
+                <div class="copyright">
+                    <img src="images/linkedin.svg" alt="LinkedIn Logo">
+                    <span>LinkedIn Corporation © 2024</span>
+                </div>
+            </footer>
+        </aside>
+
+        <!-- Right Content Area -->
+        <section class="right-content">
+            <div class="card invitations-card">
+                <div class="invitation-notification">
+                    <span>No pending invitations</span>
+                    <a href="#">Manage</a>
+                </div>
+                <div class="invite-completion">
+                    <div class="accepted-connection">
+                        <img src="images/profile.jpg" alt="">
+                        <span>Oyerinde Emmanuel accepted your invitation</span><span>with 2 others</span>
+                    </div>
+                    <div class="requesting-connection">
+                        <div class="profile-requesting-connection">
+                            <img src="images/profile.jpg" alt="">
+                            <div style="display: block;">
+                                <p>Viktor Erdós</p>
+                                <span>Frontend Developer</span>
+                            </div>
+                        </div>
+                        <div class="request-action-button">
+                            <button class="btn btn-grey">Ignore</button>
+                            <button class="btn btn-outline">Accept</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card suggestions-card">
+                <div class="suggestions-header">
+                    <h4>People you may know from JavaScript</h4>
+                    <a href="#">Show all</a>
+                </div>
+                <div class="suggestions-grid">
+                    <!-- User Card 1 -->
+                    <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Oyerinde Emmanuel" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Oyerinde Emmanuel</h3>
+                            <p>Frontend Developer with expertise in Responsive..</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>Jeffrey is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                    <!-- User Card 2 -->
+                    <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Viktor Erdós" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Viktor Erdós <i class="fas fa-check-circle verified-icon"></i></h3>
+                            <p>Front-End Developer in Progress</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>YUAN CHIH is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                    <!-- User Card 3 -->
+                    <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Anthony Febles" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Anthony Febles <i class="fas fa-check-circle verified-icon"></i></h3>
+                            <p>Software Engineer | JavaScript, React Native...</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>Andrea is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                    <!-- User Card 4 -->
+                    <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Charles DeMichele" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Charles DeMichele <i class="fas fa-check-circle verified-icon"></i></h3>
+                            <p>Full-Stack Web Developer | Commercial Diver</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>YUAN CHIH is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                    <!-- User Card 5 -->
+                     <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Katarzyna Bogiel" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Katarzyna Bogiel</h3>
+                            <p>Looking for a job in IT</p>
+                             <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>Jeffrey is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                     <!-- User Card 6 -->
+                    <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Samuel Ryder" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>Samuel Ryder <i class="fas fa-check-circle verified-icon"></i></h3>
+                            <p>Web Developer</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>Jeffrey is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                     <!-- User Card 7 -->
+                     <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="Nicholas" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>NICHOLAS</h3>
+                            <p>Full Stack Developer</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>Andrea is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                     <!-- User Card 8 -->
+                     <div class="user-card">
+                        <div class="user-card-background" style="background-image: url('images/cover-profile.svg');"></div>
+                        <button class="close-btn"><i class="fas fa-times"></i></button>
+                        <img src="images/profile.jpg" alt="John Doe" class="user-profile-pic">
+                        <div class="user-card-info">
+                            <h3>John Doe</h3>
+                            <p>React Developer</p>
+                            <div class="mutual-connection">
+                                <img src="images/profile.jpg" alt="Mutual Connection">
+                                <span>YUAN CHIH is a mutual connection</span>
+                            </div>
+                            <button class="btn btn-connect"><i class="fas fa-user-plus"></i> Connect</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Messaging Widget -->
+    <div class="messaging-widget">
+        <div class="widget-header">
+            <img src="https://i.imgur.com/gZ5H3vV.png" alt="User" class="profile-pic-small">
+            <span>Messaging</span>
+        </div>
+        <div class="widget-controls">
+            <i class="fas fa-ellipsis-h"></i>
+            <i class="fas fa-edit"></i>
+            <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+    
+    
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Select all close buttons on the user suggestion cards
+    const closeButtons = document.querySelectorAll('.user-card .close-btn');
+
+    // Add a click event listener to each button
+    closeButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+            // Find the parent .user-card element and hide it
+            const card = event.target.closest('.user-card');
+            if (card) {
+                card.style.display = 'none';
+            }
+        });
+    });
+    // --- NEW: Logic for the "For Business" dropdown ---
+    const businessLink = document.getElementById('business-link');
+    const businessDropdown = document.getElementById('business-dropdown');
+
+    if (businessLink && businessDropdown) {
+        businessLink.addEventListener('click', (event) => {
+            event.preventDefault();
+            businessDropdown.classList.toggle('show');
+        });
+
+        // Close the dropdown if clicking outside of it
+        window.addEventListener('click', (event) => {
+            if (!businessLink.contains(event.target) && !businessDropdown.contains(event.target)) {
+                businessDropdown.classList.remove('show');
+            }
+        });
+    }
+});
+
+// Profile dropdown functionality
+function toggleDropdown() {
+    const dropdown = document.querySelector(".profile-dropdown");
+    dropdown.classList.toggle("show");
+}
+
+document.getElementById('profile-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    toggleDropdown();
+});
+
+window.onclick = function(event) {
+    if (!event.target.matches('.profile-icon') && !event.target.matches('.profile-link') && !event.target.matches('.dropbtn')) {
+        const dropdowns = document.getElementsByClassName("profile-dropdown");
+        for (let i = 0; i < dropdowns.length; i++) {
+            const openDropdown = dropdowns[i];
+            if (openDropdown.classList.contains("show")) {
+                openDropdown.classList.remove("show");
+            }
+        }
+    }
+};
+  </script>
+</body>
+
+</html>

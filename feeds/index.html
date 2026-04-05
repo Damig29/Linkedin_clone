@@ -1,0 +1,752 @@
+<!-- <?php
+session_start();
+
+
+?> -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feed | LinkedIn</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="https://static.licdn.com/sc/h/al2o9zrvru7aqj8e1x2rzsrca" />
+    <link rel="stylesheet" href="/fontawesome-free-6.5.2-web/css/all.min.css" />
+</head>
+
+<body>
+    <!-- Loader Overlay -->
+
+    <div class="loader">
+        <div class="container">
+            <img src="images/linkedin.svg" alt="" />
+            <div class="loader-bar">
+                <div class="loader-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="wrapper">
+        <!-- Header Navigation -->
+        <header>
+            <div class="navbar">
+                <div class="nav-left">
+                    <div class="linkedin-logo">
+                        <a href="">
+                            <img src="images/linkedinicon.svg" alt="LinkedIn" />
+                        </a>
+                    </div>
+                    <div class="search-box">
+                        <svg aria-hidden="true" width="15px" data-prefix="far" data-icon="search" role="img"
+                            xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
+                            class="svg-inline--fa fa-search fa-w-16 fa-7x">
+                            <path fill="#00000099"
+                                d="M508.5 468.9L387.1 347.5c-2.3-2.3-5.3-3.5-8.5-3.5h-13.2c31.5-36.5 50.6-84 50.6-136C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c52 0 99.5-19.1 136-50.6v13.2c0 3.2 1.3 6.2 3.5 8.5l121.4 121.4c4.7 4.7 12.3 4.7 17 0l22.6-22.6c4.7-4.7 4.7-12.3 0-17zM208 368c-88.4 0-160-71.6-160-160S119.6 48 208 48s160 71.6 160 160-71.6 160-160 160z"
+                                class=""></path>
+                        </svg>
+                        <!-- <i class="fas fa-search"></i> -->
+                        <input type="text" placeholder="Search" />
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <a href="">
+                        <div class="nav-item active">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24"
+                                fill="currentColor" class="mercado-match" width="24" height="24" focusable="false">
+                                <path
+                                    d="M23 9v2h-2v7a3 3 0 01-3 3h-4v-6h-4v6H6a3 3 0 01-3-3v-7H1V9l11-7 5 3.18V2h3v5.09z">
+                                </path>
+                            </svg>
+                            <!-- <i class="fas fa-home"></i> -->
+                            <span>Home</span>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="20" fill="none" focusable="false"
+                                class="lazy-loaded" aria-busy="false">
+                                <path
+                                    d="M9 14v6H0v-6c0-1.7 1.3-3 3-3h3c1.7 0 3 1.3 3 3Zm5.5-3c1.9 0 3.5-1.6 3.5-3.5S16.4 4 14.5 4 11 5.6 11 7.5s1.6 3.5 3.5 3.5Zm1 2h-2c-1.4 0-2.5 1.1-2.5 2.5V20h7v-4.5c0-1.4-1.1-2.5-2.5-2.5ZM4.5 0C2 0 0 2 0 4.5S2 9 4.5 9 9 7 9 4.5 7 0 4.5 0Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                            <!-- <i class="fas fa-user-friends"></i> -->
+                            <span>My Network</span>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" fill="none" focusable="false"
+                                class="lazy-loaded" aria-busy="false">
+                                <path
+                                    d="M15 4V3c0-1.7-1.3-3-3-3H8C6.3 0 5 1.3 5 3v1H0v4c0 1.7 1.3 3 3 3h14c1.7 0 3-1.3 3-3V4h-5ZM7 3c0-.6.4-1 1-1h4c.6 0 1 .4 1 1v1H7V3Zm10 9c1.2 0 2.3-.5 3-1.4V15c0 1.7-1.3 3-3 3H3c-1.7 0-3-1.3-3-3v-4.4c.7.9 1.8 1.4 3 1.4h14Z"
+                                    fill="currentColor"></path>
+                            </svg>
+                            <!-- <i class="fas fa-briefcase"></i> -->
+                            <span>Jobs</span>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24"
+                                fill="currentColor" class="mercado-match" width="24" height="24" focusable="false">
+                                <path
+                                    d="M16 4H8a7 7 0 000 14h4v4l8.16-5.39A6.78 6.78 0 0023 11a7 7 0 00-7-7zm-8 8.25A1.25 1.25 0 119.25 11 1.25 1.25 0 018 12.25zm4 0A1.25 1.25 0 1113.25 11 1.25 1.25 0 0112 12.25zm4 0A1.25 1.25 0 1117.25 11 1.25 1.25 0 0116 12.25z">
+                                </path>
+                            </svg>
+                            <!-- <i class="fas fa-comment-dots"></i> -->
+                            <span>Messaging</span>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="nav-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24"
+                                fill="currentColor" class="mercado-match" width="24" height="24" focusable="false">
+                                <path
+                                    d="M22 19h-8.28a2 2 0 11-3.44 0H2v-1a4.52 4.52 0 011.17-2.83l1-1.17h15.7l1 1.17A4.42 4.42 0 0122 18zM18.21 7.44A6.27 6.27 0 0012 2a6.27 6.27 0 00-6.21 5.44L5 13h14z">
+                                </path>
+                            </svg>
+                            <!-- <i class="fas fa-bell"></i> -->
+                            <!-- <span class="notification-count">19</span> -->
+                            <span>Notifications</span>
+                        </div>
+                    </a>
+                    <div class="profile-container nav-item">
+                        <img src="images/profile.jpg" alt="Profile" class="profile-icon" />
+                        <a href="javascript:void(0);" onclick="toggleDropdown()" class="dropbtn">
+                            Me <i class="fas fa-caret-down"></i>
+                        </a>
+                        <div class="profile-dropdown">
+                            <div class="Profile-item">
+                                <div class="profile-head">
+                                    <div class="profile-contain">
+                                        <img src="images/profile.jpg" alt="Profile Picture" class="pic" />
+                                        <div class="profile-info">
+                                            <p class="name">Ajagbe Oladipupo</p>
+                                            <span class="profile-bio">Software Engineer</span>
+                                        </div>
+                                    </div>
+                                    <div class="profile-buttons">
+                                        <button class="view">View Profile</button>
+                                        <button class="verify">Verify</button>
+                                    </div>
+                                </div>
+                                <div class="account">
+                                    <h4>Account</h4>
+                                    <p>
+                                        <img src="images/premium.png" width="24" alt="" /><a href="">Try 1 month of
+                                            Premium for NGN0</a>
+                                    </p>
+                                    <ul>
+                                        <li>
+                                            <a class="profile-link" href="">Setting & Privacy</a>
+                                        </li>
+                                        <li><a class="profile-link" href="">Help</a></li>
+                                        <li><a class="profile-link" href="">Language</a></li>
+                                    </ul>
+                                </div>
+                                <div class="manage">
+                                    <h4>Manage</h4>
+                                    <ul>
+                                        <li>
+                                            <a class="profile-link" href="">Post & Activities</a>
+                                        </li>
+                                        <li>
+                                            <a class="profile-link" href="">Job Posting Account</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="logout">
+                                    <a class="profile-link" href="">Sign Out</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="">
+                        <div class="nav-item business-menu">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24"
+                                fill="currentColor" class="mercado-match" width="24" height="24" focusable="false">
+                                <path
+                                    d="M3 3h4v4H3zm7 4h4V3h-4zm7-4v4h4V3zM3 14h4v-4H3zm7 0h4v-4h-4zm7 0h4v-4h-4zM3 21h4v-4H3zm7 0h4v-4h-4zm7 0h4v-4h-4z">
+                                </path>
+                            </svg>
+                            <!-- <i class="fas fa-th"></i> -->
+                            <span>For Business <i class="fas fa-caret-down"></i></span>
+                        </div>
+                    </a>
+                    <a href="">
+                        <div class="nav-item premium-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" viewBox="0 0 24 24"
+                                id="premium-chip-v2-medium" aria-hidden="true" role="none" data-supported-dps="24x24">
+                                <path
+                                    d="M20.01 20.01c.63-.63.99-1.48.99-2.38V6.38C21 4.51 19.49 3 17.62 3H6.38c-.9 0-1.75.36-2.38.99l16.02 16.02z"
+                                    fill="#e7a33e"></path>
+                                <path
+                                    d="M3.99 3.99C3.36 4.62 3 5.48 3 6.38v11.25c0 1.87 1.51 3.38 3.38 3.38h11.25c.9 0 1.75-.36 2.38-.99L3.99 3.99z"
+                                    fill="#c37d16"></path>
+                            </svg>
+                            <span>Try for NGN0</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Left Sidebar -->
+            <aside class="left-sidebar">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-background"></div>
+                    <div class="profile-info">
+                        <div class="profile-photo-container">
+                            <img src="images/profile.jpg" alt="Profile Photo" class="profile-photo" />
+                            <button class="add-photo-btn">
+                                <svg aria-hidden="true" data-prefix="far" data-icon="plus" width="12px" role="img"
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
+                                    class="svg-inline--fa fa-plus fa-w-12 fa-7x">
+                                    <path fill="white"
+                                        d="M368 224H224V80c0-8.84-7.16-16-16-16h-32c-8.84 0-16 7.16-16 16v144H16c-8.84 0-16 7.16-16 16v32c0 8.84 7.16 16 16 16h144v144c0 8.84 7.16 16 16 16h32c8.84 0 16-7.16 16-16V288h144c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z"
+                                        class=""></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <h1 class="profile-name">Ajagbe Oladipupo</h1>
+                        <p class="profile-location">Lagos, Lagos State</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="experience-btn">
+                            <div class="dotted-border">
+                                <svg aria-hidden="true" data-prefix="far" data-icon="plus" width="12px" role="img"
+                                    xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
+                                    class="svg-inline--fa fa-plus fa-w-12 fa-7x">
+                                    <path fill="#56687a"
+                                        d="M368 224H224V80c0-8.84-7.16-16-16-16h-32c-8.84 0-16 7.16-16 16v144H16c-8.84 0-16 7.16-16 16v32c0 8.84 7.16 16 16 16h144v144c0 8.84 7.16 16 16 16h32c8.84 0 16-7.16 16-16V288h144c8.84 0 16-7.16 16-16v-32c0-8.84-7.16-16-16-16z"
+                                        class=""></path>
+                                </svg>
+                                Experience
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Connections Card -->
+                <div class="connections-card">
+                    <a href="">
+                        <div class="connections-header">
+                            <span>Connections</span>
+                            <span class="connections-count">3</span>
+                        </div>
+                        <p class="connections-text">Grow your network</p>
+                    </a>
+                </div>
+
+                <!-- Premium Card -->
+                <div class="premium-card">
+                    <p>Uncover high quality leads</p>
+                    <a href="" class="premium-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22px" viewBox="0 0 24 24"
+                            id="premium-chip-v2-medium" aria-hidden="true" role="none" data-supported-dps="24x24">
+                            <path
+                                d="M20.01 20.01c.63-.63.99-1.48.99-2.38V6.38C21 4.51 19.49 3 17.62 3H6.38c-.9 0-1.75.36-2.38.99l16.02 16.02z"
+                                fill="#e7a33e"></path>
+                            <path
+                                d="M3.99 3.99C3.36 4.62 3 5.48 3 6.38v11.25c0 1.87 1.51 3.38 3.38 3.38h11.25c.9 0 1.75-.36 2.38-.99L3.99 3.99z"
+                                fill="#c37d16"></path>
+                        </svg>
+                        <span>Try Sales Nav for NGN0</span>
+                    </a>
+                </div>
+
+                <!-- Items Card -->
+                <div class="items-card">
+                    <div class="item">
+                        <i class="fas fa-bookmark"></i>
+                        <span>Saved items</span>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-users"></i>
+                        <span>Groups</span>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Newsletters</span>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Events</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Feed -->
+            <section class="main-feed">
+                <!-- Create Post -->
+                <div class="create-post">
+                    <div class="post-input">
+                        <img src="images/profile.jpg" alt="Profile" class="post-profile-img" />
+                        <button class="post-start-btn" id="postButton">Start a post</button>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action-btn">
+                            <!-- <i class="fa-regular fa-image fa-flip-horizontal" style="color: #0A66C2;"></i> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="image-medium"
+                                aria-hidden="true" role="none" data-supported-dps="24x24" fill="#0A66C2" width="24px"
+                                height="24px">
+                                <path
+                                    d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-.29.71L16 14l-2 2-6-6-4 4V7a1 1 0 011-1h14a1 1 0 011 1zm-2-7a2 2 0 11-2-2 2 2 0 012 2z">
+                                </path>
+                            </svg>
+                            Media
+                        </button>
+                        <button class="post-action-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="calendar-medium"
+                                aria-hidden="true" role="none" data-supported-dps="24x24" fill="#c37d16" width="24px">
+                                <path
+                                    d="M3 3v15c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V3H3zm13 1.75a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zm-8 0a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5zM19 18c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1V9h14v9zM7 11h2v2H7v-2zm0 4h2v2H7v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2z">
+                                </path>
+                            </svg>
+                            Event
+                        </button>
+                        <button class="post-action-btn">
+                            <!-- <i class="fas fa-newspaper"></i> -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="content-align-left-medium"
+                                aria-hidden="true" role="none" data-supported-dps="24x24" fill="#e06847" width="24px">
+                                <path
+                                    d="M21 3v2H3V3zm-6 6h6V7h-6zm0 4h6v-2h-6zm0 4h6v-2h-6zM3 21h18v-2H3zM13 7H3v10h10z">
+                                </path>
+                            </svg>
+                            Write article
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Post Modal section -->
+                <div class="modal-overlay" id="modalOverlay">
+                    <div class="modal">
+
+                        <div class="modal-body">
+                            <div class="user-info modal-header">
+                                <div class="user-info">
+                                    <div class="avatar">
+                                        <img src="images/profile.jpg" alt="">
+                                    </div>
+                                    <div class="user-details">
+                                        <h3>Ajagbe Oladipupo
+                                            <svg class="icon" viewBox="0 0 24 24" style="margin-bottom: -5px; width: 26px; height: 26px">
+                                                <path d="M7 10l5 5 5-5z" />
+                                            </svg>
+                                        </h3>
+                                        <div class="visibility-selector">
+                                            Post to Anyone
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-header">
+                                    <button class="close-button" id="closeButton"><i class="fa-solid fa-x"></i></button>
+                                </div>
+                            </div>
+
+                            <textarea class="post-textarea" id="postTextarea"
+                                placeholder="What do you want to talk about?" maxlength="3000"></textarea>
+
+                            <input type="file" id="imageInput" class="hidden-file-input" accept="image/*" />
+
+                            <div class="image-preview-container" id="imagePreviewContainer">
+                                <div class="image-preview" id="imagePreview"></div>
+                                <div class="upload-progress" id="uploadProgress">
+                                    <div class="progress-bar" id="progressBar"></div>
+                                </div>
+                            </div>
+
+                            <div class="media-options">
+                                <div class="media-option photo" id="photoButton">
+                                    <svg class="icon" viewBox="0 0 24 24">
+                                        <path
+                                            d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+                                    </svg>
+                                    Photo
+                                </div>
+                                <div class="media-option video">
+                                    <svg class="icon" viewBox="0 0 24 24">
+                                        <path
+                                            d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                                    </svg>
+                                    Video
+                                </div>
+                                <div class="media-option document">
+                                    <svg class="icon" viewBox="0 0 24 24">
+                                        <path
+                                            d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                                    </svg>
+                                    Document
+                                </div>
+                                <div class="media-option poll">
+                                    <svg class="icon" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                                    </svg>
+                                    Create a poll
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <div class="post-settings">
+                                <div class="clock-option"><i class="fa-regular fa-clock"></i></div>
+                            </div>
+                            <button class="post-button-submit" id="submitPost" disabled>
+                                Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="sort-options">
+                    <hr />
+                    <div class="sort-container">
+                        <span>Sort by:</span>
+                        <button class="sort-btn">
+                            Top <i class="fas fa-caret-down"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feed Posts -->
+                <div class="feed-posts">
+                    <div class="post-container">
+                        <!-- Post header -->
+                        <div class="post-header">
+                            <img src="images/profile.jpg" alt="Profile picture" class="profile-pic" />
+
+                            <div class="profile-info">
+                                <div class="name-container">
+                                    <span class="profile-name">Jeffrey Uzoma</span>
+                                    <span class="connection">• 3rd</span>
+                                </div>
+                                <div class="profile-title">
+                                    Frontend Developer | Developer Advocate | React, Next.js,
+                                    TypeScript
+                                </div>
+                                <div class="post-meta">
+                                    <span>2d • </span>
+                                    <span class="globe-icon">
+                                        <span class="dot"></span>
+                                        <svg viewBox="0 0 16 16" width="16" height="16" fill="#8b949e">
+                                            <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 13A6 6 0 118 2a6 6 0 010 12z">
+                                            </path>
+                                            <path d="M8 4a4 4 0 100 8 4 4 0 000-8zm0 7a3 3 0 110-6 3 3 0 010 6z"></path>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button id="followBtn" class="follow-btn">
+                                <span class="plus-icon">+</span>
+                                <span class="check-icon">✓</span>
+                                <span id="followText">Follow</span>
+                            </button>
+                        </div>
+
+                        <!-- Post content -->
+                        <div class="post-content">
+                            <p class="post-text">
+                                Frontend isn't just about making things pretty—it's about
+                                making them powerful.
+                            </p>
+                            <p class="post-text">
+                                Every frontend developer knows<span id="more-trigger" class="more-text">
+                                    ...more</span>
+                            </p>
+                            <div id="extended-content" class="extended-content">
+                                <br />
+                                Every frontend developer knows: It’s not just HTML, CSS, and
+                                JavaScript. It’s performance, accessibility, UX, and clean
+                                architecture—all in one.
+                                <br />
+                                Here’s how I start my week strong as a frontend dev:
+                                <br />
+                                1. Revisit my components Can I make this more reusable? More
+                                readable?
+                                <br />
+                                2. Check Lighthouse scores Speed + Accessibility = Silent
+                                growth hacks.
+                                <br />
+                                3. Scroll through real user feedback No analytics beats real
+                                human reactions.
+                                <br />
+                                4. Learn one new thing about my stack React, NextJs, Tailwind,
+                                TypeScript—you’re never really “done” learning them.
+                                <br />
+                                Frontend is evolving fast. But so are we.
+                                <br />
+                                Stay consistent. Stay curious.
+                                <br />
+                                What’s one frontend habit or tip you swear by? Let’s share
+                                knowledge—drop yours below!
+                                <br />
+                                <br />
+                                <div class="hashtag">
+                                    #FrontendDevelopment #WebPerformance #ReactJS #TailwindCSS
+                                    #JavaScript #UIUX #Accessibility #CodingLife #DevCommunity
+                                    #MondayMotivation
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post image -->
+                        <img src="images/post.png" alt="Code editor screenshot" class="post-image" />
+
+                        <!-- Post stats -->
+                        <div class="post-stats">
+                            <div class="reactions">
+                                <div class="reaction-icons">
+                                    <div class="reaction-icon like-icon">
+                                        <svg viewBox="0 0 24 24" width="10" height="10" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path
+                                                d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z">
+                                            </path>
+                                            <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="reaction-icon heart-icon">♥</div>
+                                    <div class="reaction-icon thumbs-icon">👍</div>
+                                </div>
+                                <span>88</span>
+                            </div>
+                            <div class="engagement">
+                                <span>11 comments</span>
+                                <span>3 reposts</span>
+                            </div>
+                        </div>
+
+                        <!-- Post actions -->
+                        <div class="post-actions">
+                            <button id="likeBtn" class="action-btn">
+                                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z">
+                                    </path>
+                                    <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                                </svg>
+                                <span>Like</span>
+                            </button>
+
+                            <button class="action-btn">
+                                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <span>Comment</span>
+                            </button>
+
+                            <button class="action-btn">
+                                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polyline points="17 1 21 5 17 9"></polyline>
+                                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                    <polyline points="7 23 3 19 7 15"></polyline>
+                                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                                </svg>
+                                <span>Repost</span>
+                            </button>
+
+                            <button class="action-btn">
+                                <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                <span>Send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <!-- Puzzle Card -->
+                <div class="puzzle-card">
+                    <h3 class="sidebar-title">Today's puzzle</h3>
+                    <div class="puzzle-content">
+                        <img src="images/puzzle.gif" alt="Puzzle" class="puzzle-img" />
+                        <div class="puzzle-info">
+                            <h4 class="puzzle-name">Zip - a quick brain teaser</h4>
+                            <p class="puzzle-description">Solve in 30s or less!</p>
+                            <p class="puzzle-privacy">
+                                <i class="fas fa-eye-slash"></i> Score is private to you
+                            </p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+
+                <!-- Feed Suggestions -->
+                <div class="feed-suggestions">
+                    <div class="suggestions-header">
+                        <h3 class="sidebar-title">Add to your feed</h3>
+                        <button class="info-btn">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+
+                    <!-- Suggestion Item -->
+                    <div class="suggestion-item">
+                        <img src="images/profile.jpg" alt="Suggestion" class="suggestion-img" />
+                        <div class="suggestion-info">
+                            <h4 class="suggestion-name">Ali Haider</h4>
+                            <p class="suggestion-description">
+                                Creative Video & Design Solutions for Businesses
+                            </p>
+                            <button class="follow-suggestion-btn">
+                                <i class="fas fa-plus"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion Item -->
+                    <div class="suggestion-item">
+                        <img src="images/profile.jpg" alt="Suggestion" class="suggestion-img" />
+                        <div class="suggestion-info">
+                            <h4 class="suggestion-name">Daniel Funmiluyi</h4>
+                            <p class="suggestion-description">
+                                Software Front-end Developer specializing in React | Next Js
+                            </p>
+                            <button class="follow-suggestion-btn">
+                                <i class="fas fa-plus"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suggestion Item -->
+                    <div class="suggestion-item">
+                        <img src="images/profile.jpg" alt="Suggestion" class="suggestion-img" />
+                        <div class="suggestion-info">
+                            <h4 class="suggestion-name">Analytica Haven</h4>
+                            <p class="suggestion-description">
+                                Company • IT Services and IT Consulting
+                            </p>
+                            <button class="follow-suggestion-btn">
+                                <i class="fas fa-plus"></i> Follow
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" class="view-all">View all recommendations <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Ads -->
+                <section class="ads sidebar-card">
+                    <div class="ads-section-header">
+                        <a href="">
+                            Ad
+                            <svg viewBox="0 0 16 16" width="16" height="16" xmlns="http://www.w3.org/2000/svg">
+                                <g>
+                                    <g>
+                                        <path
+                                            d="M3,9.5A1.5,1.5,0,1,1,4.5,8,1.5,1.5,0,0,1,3,9.5ZM11.5,8A1.5,1.5,0,1,0,13,6.5,1.5,1.5,0,0,0,11.5,8Zm-5,0A1.5,1.5,0,1,0,8,6.5,1.5,1.5,0,0,0,6.5,8Z">
+                                        </path>
+                                    </g>
+                                </g>
+                            </svg>
+                        </a>
+                    </div>
+                    <div class="ads-section-content">
+                        <p>Ajagbe, here's a 1-month free trial of LinkedIn Premium</p>
+                        <div class="premium-account">
+                            <a href=""> <img src="images/premium.png" alt="" /> Premium </a>
+                        </div>
+                        <span>Job search smarter with Premium</span>
+                        <button type="sumbit">Try for free</button>
+                    </div>
+                </section>
+
+                <!-- Side-links -->
+                <div class="side-links last-card">
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy & Terms</a></li>
+                        <li><a href="#">Ads Choices</a></li>
+                        <li><a href="#">Advertising</a></li>
+                        <li><a href="#">Business Services</a></li>
+                        <li><a href="#">Get the LinkedIn App</a></li>
+                        <li><a href="#">More</a></li>
+                    </ul>
+                    <p class="copyright">
+                        <img src="images/linkedin.svg" width="50" alt="" /> LinkedIn
+                        Corporation © 2025
+                    </p>
+                </div>
+
+                <!-- Messaging Widget -->
+                <div class="messaging-widget">
+                    <div class="messaging-header">
+                        <div class="messaging-title">
+                            <img src="images/profile.jpg" alt="" />
+                            <span>Messaging</span>
+                        </div>
+                        <div class="messaging-actions">
+                            <button><i class="fas fa-ellipsis-h"></i></button>
+                            <button><i class="fas fa-edit"></i></button>
+                            <button class="toggle-btn">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="messaging-content">
+                        <div class="search-messages">
+                            <input type="text" placeholder="Search messages" />
+                        </div>
+                        <div class="message-list">
+                            <div class="message-item unread">
+                                <img src="images/profile.jpg" alt="Contact" class="contact-photo" />
+                                <div class="message-info">
+                                    <div class="message-header">
+                                        <h3>Sarah Johnson</h3>
+                                        <span class="message-time">2h</span>
+                                    </div>
+                                    <p class="message-preview">
+                                        Hey John, I wanted to discuss the project...
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <img src="images/profile.jpg" alt="Contact" class="contact-photo" />
+                                <div class="message-info">
+                                    <div class="message-header">
+                                        <h3>Michael Brown</h3>
+                                        <span class="message-time">1d</span>
+                                    </div>
+                                    <p class="message-preview">
+                                        Thanks for your help with the code review!
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <img src="images/profile.jpg" alt="Contact" class="contact-photo" />
+                                <div class="message-info">
+                                    <div class="message-header">
+                                        <h3>Emily Davis</h3>
+                                        <span class="message-time">3d</span>
+                                    </div>
+                                    <p class="message-preview">Let's catch up next week!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

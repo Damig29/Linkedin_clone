@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oladipupo Isaac | LinkedIn</title>
+    <link rel="icon" href="https://static.licdn.com/aero-v1/sc/h/al2o9zrvru7skd6heymce4od7">
+    <!-- Bootstrap Icons CDN for easy icon integration -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        /* CSS Reset and Global Styles */
+        :root {
+            --page-bg: #f4f2ee;
+            --card-bg: #ffffff;
+            --primary-text: rgba(0, 0, 0, 0.9);
+            --secondary-text: rgba(0, 0, 0, 0.6);
+            --border-color: #e0dfdc;
+            --linkedin-blue: #0a66c2;
+            --search-bg: #edf3f8;
+            --premium-gold: #f8c77e;
+            --premium-gold-text: #603800;
+            --btn-hover-bg: rgba(0, 0, 0, 0.08);
+            --link-hover-bg: rgba(0, 0, 0, 0.08);
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+            background-color: var(--page-bg);
+            color: var(--primary-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header / Navbar */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 24px;
+        }
+
+        .header-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            height: 52px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-left .linkedin-logo {
+            color: var(--linkedin-blue);
+            font-size: 34px;
+            margin-right: 8px;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-text);
+        }
+
+        .search-bar input {
+            background-color: var(--search-bg);
+            border: none;
+            border-radius: var(--border-radius-sm);
+            height: 34px;
+            width: 280px;
+            padding: 0 12px 0 40px;
+            font-size: 14px;
+        }
+        
+        .search-bar input:focus {
+            outline: 2px solid var(--linkedin-blue);
+        }
+
+
+        .header-nav {
+            margin-left: auto;
+            display: flex;
+            align-items: stretch;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 12px;
+            color: var(--secondary-text);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            position: relative;
+        }
+        
+        .nav-item.active {
+            color: var(--primary-text);
+            border-bottom: 2px solid var(--primary-text);
+        }
+
+        .nav-item:not(.active):hover {
+            color: var(--primary-text);
+        }
+
+        .nav-item .nav-icon {
+            font-size: 24px;
+        }
+
+        .nav-item .nav-text {
+            font-size: 12px;
+            display: none; /* Hide text on wider screens as per LI */
+        }
+        
+        .nav-badge {
+            position: absolute;
+            top: 4px;
+            right: 12px;
+            background-color: #d11124;
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: bold;
+            min-width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .nav-item .profile-pic {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+        }
+        
+        .nav-item-dropdown-text {
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-divider {
+            border-left: 1px solid var(--border-color);
+            height: 100%;
+            margin: 0 8px;
+        }
+        
+        .nav-item.for-business, .nav-item.premium {
+            width: 100px; /* Approximate width */
+            text-align: center;
+        }
+        .nav-item.premium a {
+            color: var(--premium-gold-text);
+            font-size: 12px;
+            text-decoration: underline;
+        }
+        .nav-item.premium a:hover {
+            text-decoration: none;
+        }
+        
+
+        /* Main Content */
+        .main-container {
+            max-width: 1128px;
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 24px;
+        }
+
+        /* Card Base Style */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .card-padding {
+            padding: 24px;
+        }
+
+        /* Left Column */
+        .left-column .profile-header {
+            padding: 24px 24px 16px 24px;
+            display: flex;
+            align-items: start;
+        }
+        
+        .left-column .profile-header img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin-right: 16px;
+        }
+        
+        .left-column .profile-header-info h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .profile-actions {
+            padding: 16px 24px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            height: 32px;
+            padding: 0 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        
+        .btn-primary {
+            background-color: var(--linkedin-blue);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #004182;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--linkedin-blue);
+            border: 1px solid var(--linkedin-blue);
+        }
+        .btn-secondary:hover {
+            background-color: rgba(112, 181, 249, 0.2);
+            border: 2px solid var(--linkedin-blue);
+            padding: 0 15px; /* Adjust padding for border */
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-text);
+            padding-bottom: 8px;
+        }
+        
+        .sub-heading {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin-bottom: 16px;
+        }
+        
+        .suggested-for-you {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .suggested-for-you .icon-container {
+            font-size: 24px;
+            color: var(--secondary-text);
+        }
+
+        .suggested-for-you h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .suggested-for-you p {
+            font-size: 14px;
+            color: var(--secondary-text);
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+        
+        .btn-tertiary {
+            background: transparent;
+            color: var(--secondary-text);
+            border: 1px solid var(--secondary-text);
+        }
+        .btn-tertiary:hover {
+            background-color: var(--btn-hover-bg);
+            border: 1px solid var(--primary-text);
+            color: var(--primary-text);
+        }
+
+        .analytics-content {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .analytics-item {
+            display: flex;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .analytics-item:hover .analytics-text,
+        .analytics-item:hover .analytics-number {
+            color: var(--linkedin-blue);
+        }
+        
+        .analytics-item i {
+            font-size: 24px;
+            color: var(--secondary-text);
+        }
+        
+        .analytics-number {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--linkedin-blue);
+        }
+        
+        .analytics-text {
+            font-size: 14px;
+            color: var(--secondary-text);
+            font-weight: 600;
+        }
+
+        .analytics-subtext {
+            font-size: 12px;
+            color: var(--secondary-text);
+        }
+
+        .card-footer {
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 12px;
+        }
+        
+        .card-footer a {
+            color: var(--secondary-text);
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            border-radius: var(--border-radius-sm);
+        }
+        .card-footer a:hover {
+            background-color: var(--link-hover-bg);
+        }
+        
+        /* --- Re-usable item list styling for Experience, Education, Skills --- */
+        .list-item {
+            display: flex;
+            padding-top: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-padding > .list-item:first-of-type {
+            padding-top: 16px;
+        }
+        
+        .card-padding > .list-item:last-of-type {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .list-item .item-logo {
+            width: 48px;
+            height: 48px;
+            margin-right: 16px;
+            flex-shrink: 0;
+            object-fit: contain;
+        }
+
+        .list-item .item-details {
+            flex-grow: 1;
+        }
+
+        .item-details h4 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .item-details p {
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 2px 0;
+        }
+
+        .item-details .item-secondary-text {
+            font-size: 14px;
+            color: var(--secondary-text);
+        }
+
+        .item-details .item-description {
+            font-size: 14px;
+            color: var(--secondary-text);
+            margin-top: 8px;
+        }
+
+        /* Right Column */
+        .right-column .card h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .people-list-item {
+            display: flex;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .people-list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .people-list-item img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        
+        .people-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .people-info p {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin: 2px 0 8px 0;
+        }
+        
+        .btn-follow {
+            color: var(--secondary-text);
+            border-color: var(--secondary-text);
+        }
+        .btn-follow i {
+            margin-right: 4px;
+        }
+        
+        .premium-card {
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .premium-card p {
+            font-size: 12px;
+            color: var(--secondary-text);
+            margin-bottom: 12px;
+        }
+
+        .premium-card .btn-premium {
+            background-color: var(--premium-gold);
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        .premium-card .btn-premium:hover {
+            background-color: #e4b364;
+        }
+
+        .premium-card .premium-subtext {
+            font-size: 12px;
+            color: var(--secondary-text);
+        }
+
+        /* Messaging Widget */
+        .messaging-widget {
+            position: fixed;
+            bottom: 0;
+            right: 24px;
+            width: 288px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-top-left-radius: var(--border-radius-md);
+            border-top-right-radius: var(--border-radius-md);
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .messaging-header {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        
+        .messaging-header img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .messaging-header span {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .messaging-header .actions {
+            margin-left: auto;
+            display: flex;
+            gap: 16px;
+            color: var(--secondary-text);
+        }
+        
+        /* Responsive adjustments (simple example) */
+        @media (max-width: 1120px) {
+            .right-column {
+                display: none;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 720px;
+            }
+            .header-container, .main-container {
+                padding: 0 16px;
+                margin: 24px auto;
+            }
+        }
+        @media (max-width: 768px) {
+            .search-bar { display: none; }
+            .header-nav .nav-text { display: block; }
+            .nav-item-dropdown-text { display: none; }
+            .header-divider, .nav-item.for-business, .nav-item.premium { display: none; }
+            .main-container {
+                margin-top: 16px;
+                gap: 16px;
+            }
+            .profile-actions {
+                flex-wrap: wrap;
+            }
+            .analytics-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <i class="bi bi-linkedin linkedin-logo"></i>
+                <div class="search-bar">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search">
+                </div>
+            </div>
+            <nav class="header-nav">
+                <a class="nav-item">
+                    <i class="bi bi-house-door-fill nav-icon"></i>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a class="nav-item">
+                    <div class="nav-badge">1</div>
+                    <i class="bi bi-people-fill nav-icon"></i>
+                    <span class="nav-text">My Network</span>
+                </a>
+                <a class="nav-item">
+                    <i class="bi bi-briefcase-fill nav-icon"></i>
+                    <span class="nav-text">Jobs</span>
+                </a>
+                <a class="nav-item">
+                    <i class="bi bi-chat-dots-fill nav-icon"></i>
+                    <span class="nav-text">Messaging</span>
+                </a>
+                <a class="nav-item">
+                    <div class="nav-badge">6</div>
+                    <i class="bi bi-bell-fill nav-icon"></i>
+                    <span class="nav-text">Notifications</span>
+                </a>
+                <a class="nav-item active">
+                    <img src="https://i.imgur.com/kSNe8eJ.jpeg" alt="User Profile" class="profile-pic">
+                    <span class="nav-item-dropdown-text">Me <i class="bi bi-caret-down-fill" style="font-size: 12px; margin-left: 4px;"></i></span>
+                </a>
+                <div class="header-divider"></div>
+                <a class="nav-item for-business">
+                    <i class="bi bi-grid-3x3-gap-fill nav-icon"></i>
+                    <span class="nav-item-dropdown-text">For Business <i class="bi bi-caret-down-fill" style="font-size: 12px; margin-left: 4px;"></i></span>
+                </a>
+                <a class="nav-item premium">
+                    <a href="#">Try Premium for NGN0</a>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Profile Card -->
+            <div class="card">
+                <div class="profile-header">
+                    <img src="https://i.imgur.com/kSNe8eJ.jpeg" alt="Oladipupo Isaac">
+                    <div class="profile-header-info">
+                        <h1>Oladipupo Isaac</h1>
+                        <p style="font-size: 16px; margin-top: 4px;">Web Developer | Frontend Specialist | Tech Enthusiast</p>
+                        <p style="font-size: 14px; color: var(--secondary-text); margin-top: 8px;">Lagos, Nigeria · <a href="#" style="color: var(--linkedin-blue); font-weight: 600;">Contact info</a></p>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary">Open to</button>
+                    <button class="btn btn-secondary">Add profile section</button>
+                    <button class="btn btn-tertiary">More</button>
+                </div>
+            </div>
+
+            <!-- Suggested for you -->
+            <div class="card card-padding">
+                <h2>Suggested for you</h2>
+                <p class="sub-heading"><i class="bi bi-eye-fill"></i> Private to you</p>
+                <div class="suggested-for-you">
+                    <div class="icon-container"><i class="bi bi-file-earmark-text"></i></div>
+                    <div>
+                        <h3>Write a summary to highlight your personality or work experience</h3>
+                        <p>Members who include a summary receive up to 3.9 times as many profile views.</p>
+                    </div>
+                </div>
+                <button class="btn btn-tertiary" style="margin-top: 8px;">Add a summary</button>
+            </div>
+            
+            <!-- Analytics -->
+            <div class="card">
+                <div class="card-padding">
+                    <h2>Analytics</h2>
+                    <p class="sub-heading"><i class="bi bi-eye-fill"></i> Private to you</p>
+                    <div class="analytics-content">
+                        <div class="analytics-item">
+                            <i class="bi bi-people-fill"></i>
+                            <div>
+                                <div class="analytics-number">10 profile views</div>
+                                <div class="analytics-subtext">Discover who's viewed your profile.</div>
+                            </div>
+                        </div>
+                        <div class="analytics-item">
+                            <i class="bi bi-bar-chart-line-fill"></i>
+                            <div>
+                                <div class="analytics-number">10 post impressions</div>
+                                <div class="analytics-subtext">Check out who's engaging with your posts. Past 7 days</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#">Show all analytics <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="card">
+                <div class="card-padding">
+                    <h2>Experience</h2>
+                    <div class="list-item">
+                        <img src="https://i.imgur.com/M92kUVE.png" alt="Company Logo" class="item-logo">
+                        <div class="item-details">
+                            <h4>Frontend Developer</h4>
+                            <p>Tech Solutions Inc. · Full-time</p>
+                            <p class="item-secondary-text">Jan 2022 - Present · 2 yrs 6 mos</p>
+                            <p class="item-secondary-text">Lagos, Nigeria · Remote</p>
+                            <p class="item-description">Developing and maintaining user-facing features using React.js. Collaborating with product managers and designers to create high-quality products.</p>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <img src="https://i.imgur.com/Gz9y52g.png" alt="Company Logo" class="item-logo">
+                        <div class="item-details">
+                            <h4>Junior Web Developer</h4>
+                            <p>Innovate Hub · Internship</p>
+                            <p class="item-secondary-text">Jun 2021 - Dec 2021 · 7 mos</p>
+                            <p class="item-secondary-text">Abuja, Nigeria</p>
+                            <p class="item-description">Assisted the development team in building responsive websites using HTML, CSS, and JavaScript. Gained hands-on experience with version control systems like Git.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#">Show all 2 experiences <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="card">
+                <div class="card-padding">
+                    <h2>Education</h2>
+                    <div class="list-item">
+                        <img src="https://i.imgur.com/lZ6p02v.png" alt="University Logo" class="item-logo">
+                        <div class="item-details">
+                            <h4>University of Lagos</h4>
+                            <p>Bachelor of Science - BS, Computer Science</p>
+                            <p class="item-secondary-text">2017 - 2021</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="card">
+                <div class="card-padding">
+                    <h2>Skills</h2>
+                    <div class="list-item">
+                        <div class="item-details">
+                            <h4>React.js</h4>
+                            <p class="item-secondary-text"><i class="bi bi-people-fill"></i> Endorsed by 2 colleagues at Tech Solutions Inc.</p>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-details">
+                            <h4>JavaScript</h4>
+                            <p class="item-secondary-text">25 endorsements</p>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="item-details">
+                            <h4>HTML & CSS</h4>
+                            <p class="item-secondary-text">18 endorsements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#">Show all 15 skills <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Column (Sidebar) -->
+        <div class="right-column">
+            <div class="card">
+                <div style="padding: 16px;">
+                    <h3>People you may know</h3>
+                </div>
+                <div class="people-list">
+                    <div class="people-list-item">
+                        <img src="https://i.imgur.com/G8J3v2T.png" alt="Sinen Ernest">
+                        <div class="people-info">
+                            <h4>Sinen Ernest <span style="color: var(--secondary-text); font-weight: 400;">· 3rd+</span></h4>
+                            <p>Software Developer| Frontend Dev| Content Writer</p>
+                            <button class="btn btn-tertiary btn-follow"><i class="bi bi-plus-lg"></i>Follow</button>
+                        </div>
+                    </div>
+                    <div class="people-list-item">
+                        <img src="https://i.imgur.com/8Q9F3Ew.png" alt="Samson Moradayo">
+                        <div class="people-info">
+                            <h4>Samson Moradayo <i class="bi bi-patch-check-fill" style="color: var(--secondary-text);"></i><span style="color: var(--secondary-text); font-weight: 400;"> · 2nd</span></h4>
+                            <p>Electrical/Instrumentation Maintenance & Installation...</p>
+                            <button class="btn btn-tertiary btn-follow"><i class="bi bi-person-plus-fill"></i>Connect</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#">Show all <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="card premium-card">
+                 <p><i class="bi bi-key-fill" style="color: var(--premium-gold); font-size:24px;"></i></p>
+                 <p>See who else is often viewed alongside you</p>
+                 <button class="btn btn-premium">Try Premium for NGN0</button>
+                 <p class="premium-subtext">1-month free trial. Cancel whenever. We'll remind you 7 days before your trial ends.</p>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Messaging Widget -->
+    <div class="messaging-widget">
+        <div class="messaging-header">
+            <img src="https://i.imgur.com/kSNe8eJ.jpeg" alt="User Profile">
+            <span>Messaging</span>
+            <div class="actions">
+                <i class="bi bi-three-dots"></i>
+                <i class="bi bi-arrows-angle-expand"></i>
+                <i class="bi bi-chevron-up"></i>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Profile Edit Modal</title>
+    <style>
+        /* --- Base Styles & Background --- */
+        body {
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans", Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+            background-color: #f3f2ef;
+            color: rgba(0, 0, 0, 0.9);
+            margin: 0;
+            padding: 24px;
+        }
+
+        /* --- Trigger Button --- */
+        #open-modal-btn {
+            font-size: 16px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid #0a66c2;
+            background-color: #0a66c2;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        #open-modal-btn:hover {
+            background-color: #004182;
+            box-shadow: 0 0 0 1px #004182;
+        }
+
+
+        /* --- Modal Overlay & Container --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            /* Hidden by default */
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s 0.2s, opacity 0.2s linear;
+        }
+
+        .modal-overlay.show {
+            visibility: visible;
+            opacity: 1;
+            transition: visibility 0s, opacity 0.2s linear;
+        }
+
+        .modal-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 744px; /* Accurate width for large LinkedIn modals */
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+        }
+
+        .modal-overlay.show .modal-container {
+             transform: scale(1);
+        }
+
+        /* --- Modal Header --- */
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-header .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            font-weight: 300;
+            color: rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .modal-header .close-btn:hover {
+            background-color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* --- Modal Body --- */
+        .modal-body {
+            padding: 16px 24px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        /* Custom scrollbar for a more subtle look */
+        .modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+        .modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+        .modal-body::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .premium-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background-color: #fef7e2;
+            border: 1px solid #e6d8b5;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        
+        .premium-banner span {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .premium-banner .premium-icon {
+            width: 20px;
+            height: 20px;
+            background-color: #e6a524;
+            border-radius: 3px;
+        }
+        
+        .premium-banner .chevron-icon {
+            color: rgba(0, 0, 0, 0.6);
+            font-size: 20px;
+            transform: rotate(180deg); /* points up */
+        }
+        
+        .required-indicator {
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.6);
+            margin: 0 0 16px 0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: rgba(0, 0, 0, 0.9);
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+        
+        .form-group .description {
+            font-size: 12px;
+            color: rgba(0, 0, 0, 0.6);
+            margin-top: 4px;
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.6);
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group select:focus {
+            outline: none;
+            border: 2px solid #0a66c2;
+            padding: 7px 11px; /* Adjust padding to keep size consistent */
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        @media (max-width: 600px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        /* --- Modal Footer --- */
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            background-color: #ffffff;
+            flex-shrink: 0;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .save-btn {
+            background-color: #0a66c2;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .save-btn:hover {
+            background-color: #004182;
+        }
+
+    </style>
+</head>
+<body>
+
+    <button id="open-modal-btn">Edit Profile Intro</button>
+
+    <div id="edit-intro-modal" class="modal-overlay">
+        <div class="modal-container">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2>Edit intro</h2>
+                <button id="close-modal-btn" class="close-btn" aria-label="Close">×</button>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div class="modal-body">
+                <div class="premium-banner">
+                   <span>
+                       <div class="premium-icon"></div>
+                       Enhance your profile with Premium
+                   </span>
+                   <span class="chevron-icon">⌃</span>
+                </div>
+                
+                <p class="required-indicator">* Indicates required</p>
+
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label for="first-name">First name*</label>
+                        <input type="text" id="first-name" value="Oladipupo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last-name">Last name*</label>
+                        <input type="text" id="last-name" value="Isaac">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additional-name">Additional name</label>
+                        <input type="text" id="additional-name" placeholder="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pronunciation">Name pronunciation</label>
+                        <p class="description">This can only be added using our mobile app.</p>
+                    </div>
+
+                    <!-- === Additional Content for Scrolling === -->
+                    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 32px 0;">
+
+                    <div class="form-group">
+                        <label for="headline">Headline*</label>
+                        <input type="text" id="headline" value="Web Developer, Graphic Designer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="current-position">Current position</label>
+                        <select id="current-position">
+                             <option selected>Web Developer at Acme Inc.</option>
+                             <option>Graphic Designer at Creative Solutions</option>
+                             <option>+ Add new position</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="industry">Industry*</label>
+                        <input type="text" id="industry" value="Software Development">
+                        <p class="description">LinkedIn uses this to provide more relevant insights.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="education">Education</label>
+                        <select id="education">
+                             <option selected>University of Lagos</option>
+                             <option>+ Add new education</option>
+                        </select>
+                    </div>
+
+                    <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 32px 0;">
+                    
+                    <div class="form-group">
+                        <label>Location</label>
+                        <div class="location-grid">
+                            <input type="text" id="country" value="Nigeria">
+                            <input type="text" id="city" value="Lagos, Lagos State">
+                        </div>
+                    </div>
+                    
+                </form>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button class="save-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const openModalBtn = document.getElementById('open-modal-btn');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalOverlay = document.getElementById('edit-intro-modal');
+
+        // Function to open the modal
+        function openModal() {
+            modalOverlay.classList.add('show');
+            // Optional: Prevent background from scrolling when modal is open
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to close the modal
+        function closeModal() {
+            modalOverlay.classList.remove('show');
+            // Restore background scrolling
+            document.body.style.overflow = 'auto';
+        }
+
+        // Event listeners
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking on the overlay (outside the container)
+        modalOverlay.addEventListener('click', function(event) {
+            if (event.target === modalOverlay) {
+                closeModal();
+            }
+        });
+        
+        // Close modal with the "Escape" key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modalOverlay.classList.contains('show')) {
+                closeModal();
+            }
+        });
+
+    </script>
+</body>
+</html>

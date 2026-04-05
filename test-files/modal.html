@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      button{
+        padding: 12px 24px;
+        background: white;
+        border-radius: 5px;
+        border: none;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      }
+      .navbar-mobile{
+        width: 500px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        background: white;
+        border: 1px solid #eee;
+        animation: modalSlideIn 0.3s ease-out;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      }
+      .top-content{
+        display: flex;
+        justify-content: space-between;
+      }
+      ul{
+        font-size: 18px;
+        list-style: none;
+        line-height: 2rem;
+      }
+      .times{
+        border-radius: 50%;
+        font-size: 20px;
+        transition: all 0.2s ease;
+        padding: 6px 18px !important;
+      }
+      .times:hover{
+        background: #f3f2ef;
+      }
+      .modal-overlay{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: none;
+        backdrop-filter: blur(5px);
+        background: rgba(0, 0, 0, 0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        padding: 20px;
+      }
+      .modal-overlay.active{
+        display: flex;
+      }
+      @keyframes modalslidein {
+        from{
+          opacity: 0;
+          transition: translateY(-20px);
+        }        
+        to{
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button id="mybutton">Menu</button>
+
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="navbar-mobile modal">
+        <div class="container">
+          <div class="top-content">
+            <p>Navigation</p>
+            <button class="closeButton times">&times;</button>
+          </div>
+          <div>
+            <ul>
+              <li>About</li>
+              <li>Article</li>
+              <li>Projects</li>
+              <li>Speaking</li>
+              <li>Uses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const myButton = document.getElementById('mybutton');
+        const closeButton = document.querySelector('.times');
+        
+        //OPEN MODAL FUNCTION
+        function openModal(){
+          modalOverlay.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+
+        //Open modal for both buttons
+        myButton.addEventListener('click', openModal);
+
+        //Close modal function
+        function closeModal(){
+          modalOverlay.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+
+        // Close modal events
+        closeButton.addEventListener('click', closeModal);
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+      });
+    </script>
+  </body>
+</html>
